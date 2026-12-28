@@ -9,7 +9,7 @@
 1. **Real Analyticity from Formal Growth (`modules/ANALYTICITY-8134.md`)**: Proves that bounded geometric growth (convergence at rotation number zero) of the formal Mather action forces real analyticity of the smooth positive-curvature boundary in both inner and outer-length billiards.
 2. **Full Invariant Grazing Annulus & Global Inner Recognition (`modules/CONVERGENCE-8134.md`)**: Converts formal convergence at zero into a full invariant caustic annulus near grazing in both models without assuming equality on any positive interval. In the inner billiard model, applying the September 24, 2026 external phase-foliation and caustic-collar classification preprints yields global recognition and congruence of every ellipse of arbitrary eccentricity from the formal Mather series alone.
 3. **Second-Order Rigidity at Arbitrary Eccentricity (`modules/PROOF-8134.md`, `modules/INNER-8134.md`)**: Establishes arbitrary-eccentricity second-order infinitesimal rigidity and local finite-prefix recognition in finite-dimensional analytic families for both outer-length and inner billiards using resonances at both grazing and diameter endpoints.
-4. **Outer-Length Local and Small-Eccentricity Global Recognition (`modules/LOCAL-8134.md`, `modules/ROUND-8134.md`)**: Proves nonlinear local recognition in Hausdorff distance near every ellipse of arbitrary eccentricity and global recognition of sufficiently round ellipses ($e < e_0$) among all smooth positive-curvature tables using the outer-length formal series alone, extending `#5517` beyond 4th/6th modes and eliminating any two-model requirement.
+4. **Outer-Length Local and Small-Eccentricity Global Recognition (`modules/LOCAL-8134.md`, `modules/OUTER-INTERVAL-8134.md`, `modules/ROUND-8134.md`)**: Proves nonlinear local recognition in Hausdorff distance near every ellipse of arbitrary eccentricity and global recognition of sufficiently round ellipses ($e < e_0$) among all smooth positive-curvature tables using the outer-length formal series alone, extending `#5517` beyond 4th/6th modes and eliminating any two-model requirement.
 
 ## Audit Scope and External Dependencies
 
@@ -18,8 +18,8 @@
 
 ## Repository Structure
 
-- `paper.pdf` / `paper/main.pdf` (45 pages) and `paper/main.tex`: Self-contained manuscript combining all six modules.
-- `modules/ANALYTICITY-8134.md`, `modules/CONVERGENCE-8134.md`, `modules/INNER-8134.md`, `modules/PROOF-8134.md`, `modules/LOCAL-8134.md`, `modules/ROUND-8134.md`.
+- `paper.pdf` / `paper/main.pdf` (49 pages) and `paper/main.tex`: Self-contained manuscript combining all seven modules (including `OUTER-INTERVAL-8134.md`).
+- `modules/ANALYTICITY-8134.md`, `modules/CONVERGENCE-8134.md`, `modules/INNER-8134.md`, `modules/PROOF-8134.md`, `modules/LOCAL-8134.md`, `modules/OUTER-INTERVAL-8134.md`, `modules/ROUND-8134.md`.
 - `audit/REVIEW_CONVERGENCE_8134.md` and `audit/REVIEW_INNER_8134.md`: Independent adversarial reviews.
 - `scripts/check_convergence_8134.py` and `scripts/check_review_convergence_8134.py`: Exact finite verification scripts (Python standard library only).
 - `trace/session_trace.jsonl` and `AI_TRAJECTORY.md`: Curated derivation and audit trajectory.
