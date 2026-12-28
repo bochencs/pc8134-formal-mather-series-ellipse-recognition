@@ -1,0 +1,1625 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\title{\textbf{Recognizing Ellipses from the Formal Mather Expansion in Inner and Outer-Length Billiards (PC-8134)}}
+\author{Bo Chen\\University of Hong Kong}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the inverse problem of recognizing smooth strictly convex planar domains of positive curvature from the formal Mather $\beta$-expansion at rotation number zero, treating both inner inscribed-perimeter and outer circumscribed-perimeter length billiards separately. First, we prove that bounded geometric growth (convergence at zero) of the formal Mather series forces real analyticity of the boundary and yields a full invariant grazing annulus near rotation number zero in both models without assuming equality on any positive interval. For inner billiards, combining this grazing annulus with the September 2026 external phase-foliation and caustic-collar classification theorems yields global recognition and congruence of every ellipse of arbitrary eccentricity from the formal series alone. For outer-length billiards, we additionally establish arbitrary-eccentricity second-order infinitesimal rigidity (and local finite-prefix recognition in finite-dimensional analytic families), nonlinear local recognition in Hausdorff distance near every ellipse, and global recognition of sufficiently round ellipses among all smooth positive-curvature tables from the outer-length series alone. Global recognition of arbitrary-eccentricity nonround ellipses in the outer-length model remains open.
+\end{abstract}
+
+\section{Analytic Regularity from Bounded Growth of the Formal Action}
+
+
+This note addresses both models in \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-8134}{PC-8134}, each separately.
+
+\textbf{Theorem.} For a smooth planar convex body of everywhere positive curvature, convergence at zero of the formal Mather series in either length model implies that the boundary is real analytic. In fact it is enough that the normalized coefficients \(F_k\) below satisfy
+\begin{equation*}
+                    |F_k|\le C^{k+1}(k!)^2.                    
+ \tag{1}\end{equation*}
+No regularity of the actual Mather function away from zero is assumed.
+
+A fixed-order curvature hierarchy gives compactness for fixed data. The inner hierarchy and outer calculation give the leading constants used here. In order to get analytic bounds, uniform control of the remainder as the order tends to infinity is necessary. In particular, a fixed exponential loss in the order in front of a near-leading derivative would be too large. The proof below controls the precise frequency scale at the first poles and counts the edges of a tree whose divisors can approach those poles simultaneously.
+
+\subsection*{1. A fixed profile and two kinds of input}
+
+Use normalized averages on a circle of period \(2\pi\). In normal angle \(\theta\), let \(r\) be the radius of curvature, \(c=\langle r^{1/3}\rangle_\theta\), \(dx/d\theta=r^{1/3}/c\), and set
+\[
+        p(x)=\log\theta'(x),\qquad b(x)=\exp(2p(x)).
+\]
+The speed in \(x\) is \(c^3e^{-2p}\). In the inner model use the forward arc length minus the chord. In the outer-length model use the two distances to the tangent intersection minus the forward arc. Denote either signed increment divided by \(c^3\) by \(D(x,x+d)\). Continue at small negative \(d\) by antisymmetry. The formal stationary value for a step \(s\), divided by \(s^3\), is \(\sum_{k\ge0} F_k s^{2k}\). This removes the known signed perimeter term and the factor \(c^3s^3\) from the formal action. For the identification with the one-turn extremal values see the inner hierarchy and §2 of the outer calculation.
+
+Write \(D=d^3\mathcal D\). A useful property is
+\begin{equation*}
+    \mathcal D(x,d)=\mathcal H\big(
+              [t\mapsto p(x+td)-p(x)],\,d^2 b(x)\big).          
+ \tag{2}\end{equation*}
+Here \(\mathcal H\) is analytic on a ball about zero in \(C([0,1],\mathbb C)\times\mathbb C\) with the sup norm, and \(\mathcal H(0,0)=A\), where \(A=1/24\) inside and \(A=1/12\) outside. In applying (2) to a smooth input we mean its Taylor series at \(d=0\), or its real formula for sufficiently small \(d\).
+
+Indeed, call the two arguments \(w(t),v\) and put
+\(I_{\alpha\beta}=\int_\alpha^\beta e^{w(t)}dt\).
+In the inner case write
+\[
+   P=\int_0^1e^{-2w(t)}dt,\qquad
+   Q^2=\int_0^1\!\int_0^1 e^{-2w(t)-2w(u)}
+                         \cos(\sqrt v\, I_{tu})\,dt\,du .
+\]
+The quotient \((P-Q)/v\), with the positive square root near one and the removable value at zero, gives \(\mathcal H\). In the outer case use (3) of the round calculation. This gives
+\[
+   \mathcal H(w,v)=\int_0^1 e^{-2w(t)}
+     \frac{\cos(\sqrt v\,(I_{0t}-I_{01}/2))/\cos(\sqrt v\, I_{01}/2)-1}
+          {v}\,dt .
+\]
+Both expressions have the asserted analyticity. A further cancellation will matter. The linear derivative of \(\mathcal H\) in \(w\) at zero annihilates \(t\mapsto t\). Indeed \(D(x,x+d)=-D(x+d,x)\) and its cubic coefficient is constant. Hence its fourth coefficient is zero, and by (2) that coefficient is the indicated derivative times \(p'(x)\). This calculation is local, or follows by testing at a point of any noncircular table with \(p'(x)\ne0\).
+
+Expand the right side of (2) with \(p\) and \(b\) as separate inputs. A single input is a Fourier coefficient \(p_n\) or \(b_n\). Terms from \(p\) carry a factor \(\exp(intd)-1\). In particular their zero modes do not occur. Terms from \(b\) carry \(d^2\). With a fixed frequency scale \(L\ge1\) bounding every \(|n|\), a monomial of \(m\ge1\) inputs, on \(|d|\le 20/L\), is bounded after removing its Fourier character in \(x\) by
+\begin{equation*}
+            C^m \prod_{p\ {\rm inputs}} (|n|/L)^{a_i}|p_n|
+                   \prod_{b\ {\rm inputs}} L^{-2}|b_n| .       
+ \tag{3}\end{equation*}
+Here \(a_i=1\), except that \(a_i=2\) if the only input to this monomial is a single \(p_n\). The latter is the linear cancellation just proved. The bound follows by the exponential series and the analytic Taylor multilinear bound \(C^m\) for \(\mathcal H\). For that bound one may polarize a scalar Cauchy estimate, losing at most \(m^m/m!\). We use ordered multilinear sums, with no extra permutation factorial. The same bound holds for \(d\partial_d\) on a smaller disk. The order of vanishing of the monomial at zero is at least its weight \(\sum a_i+2\#b\).
+
+\subsection*{2. Density expansion and the inverse on each edge}
+
+Write \(1+h(x)\) for the density, the derivative of the inverse of the stationary lift. Thus \(\langle h\rangle=0\). The displacement \(d\) solves
+\[
+           s=d(1+H(x,d)),\qquad
+                 H(x,d)=\int_0^1 h(x+td)\,dt.
+\]
+The functional to stationarize is
+\begin{equation*}
+               \mathcal A(h,s)=s^{-3}
+                          \langle(1+h(x))D(x,x+d)\rangle .     
+ \tag{4}\end{equation*}
+These are exactly the density variables of the inner hierarchy. At \(p=b=0\) in (2) the base increment is \(A d^3\), so \(h=0\) is stationary for all \(s\). Its Hessian on Fourier frequency \(n\ne0\) is
+\begin{equation*}
+                 6A\left(\frac{\sin(ns/2)}{ns/2}\right)^2 .   
+ \tag{5}\end{equation*}
+Indeed a density variation \(h\) gives the lift variation \(-\partial_x^{-1}h\), up to a constant. In the lift variable \(y=x+u\) the base functional is
+\(A\langle(1+(u(x+s)-u(x))/s)^3\rangle\).
+This proves (5), including its analytic extension at zero.
+
+The coefficient of degree \(l\ge1\) in \(h\) in \(D(x,x+d)\) before the prefactor \(1+h\) is
+\begin{equation*}
+    \frac{(-1)^l}{l!}\partial_s^{l-1}
+             \big(\partial_s D(x,x+s)\,s^l H(x,s)^l\big).       
+ \tag{6}\end{equation*}
+Use Lagrange inversion in the parameter multiplying \(h\), with \(d=s-dH(x,d)\). Formula (6) is valid also coefficientwise in the shape inputs. For \(l=0\) use \(D(x,x+s)\).
+
+Consider a vertex from (4) with \(l\) density factors, including any factor from \(1+h\), and \(m\) shape inputs. Suppose the individual absolute frequencies of both kinds are at most \(L\). On \(|s|\le 2\pi/L\), its coefficient after averaging is bounded by (3) times \(C^{l+1}\), with the empty product convention at \(m=0\). To check this, first use the boundary \(|s|=2\pi/L\). Each density mode in \(H\) is bounded by a constant on \(|s|\le 10/L\). For (6) use a Cauchy circle of radius \(1/L\) at the boundary point, then the factor \(s^{-3}\) in (4). The \(l-1\) derivatives cost at most \((l-1)! L^{l-1}\), cancelled up to \(C^l\) by the factorial and the powers of \(1/L\). Use (3) for the shape factors and the same estimate for \(s\partial_s\mathcal D\). The singularity at zero is removable by (6), and the same vanishing order in \(s\) as in (3) persists. The maximum principle finishes the estimate. The coefficient vanishes unless the signed sum of frequencies at the vertex is zero. Varying a density factor for the projected Euler equation multiplies the count by at most \(l\), and omits the zero output frequency.
+
+For clarity, expand the stationary value recursively. Solve the projected Euler equation by isolating the base linear part (5), moving all other terms to the right and applying its inverse. Substitute this expansion at every occurrence of \(h\) in (4). The base constant and zero linear term are separated. In each resulting ordered tree a vertex is a term of (4) or of its projected derivative. The edge above a differentiated vertex carries the inverse (5), at the signed frequency of the shape inputs below that edge. A zero frequency on an edge is omitted. Each nonroot vertex with no shape inputs has degree at least three in the underlying unrooted tree, because its constant and linear Euler terms have been removed. A root without inputs has degree at least two.
+
+Let \(m\) now denote the total number of shape inputs and \(V\) the number of vertices with at least one input. The bound on vertex degrees shows there are at most \(2V\) vertices, including a possible degree-two root. For a fixed \(m\), the count of ordered tree types with their input positions and kinds, including the choices when differentiating, is at most \(C^m\). Indeed one has ordered rooted trees, weak compositions of \(m\) into the vertex slots, and at most exponential factors in the sum of vertex degrees and input counts. Frequencies on internal edges are determined by the leaves and vertex inputs. Thus no free frequency sums arise except the shape sums with total frequency zero. For the joint weight
+\[
+                  D_*=\sum_{p\ {\rm inputs}} a_i+2\#b
+\]
+we have \(2V\le D_*\le 2m\) and \(D_*\ge m\). Only \(D_*\le2k\) contributes to \(F_k\). This construction is formal in the step. Introducing separate scalar multipliers in (2) for the two types of input gives at each step order a polynomial also in those multipliers, because the base Hessian at \(s=0\) is constant and every shape vertex vanishes to at least second order. Hence setting the multipliers to one recovers (4) without assuming smallness of the profile.
+
+\subsection*{3. Simultaneous near-resonances}
+
+For any tuple of signed frequencies \(n_i\) with zero sum and at least one nonzero entry, put
+\[
+                        L=\sum_{n_i>0} n_i=\frac12\sum_i |n_i|.
+\]
+Every edge frequency has absolute value at most \(L\), since it is a partial sum. Use the Cauchy circle
+\begin{equation*}
+                    |s|=\frac{2\pi}{L}(1-1/k),\qquad k\ge2.   
+ \tag{7}\end{equation*}
+Call an edge large if its absolute frequency exceeds \(L/2\). On every other edge the inverse in (5) is bounded by a constant. On a large edge it is bounded by
+\[
+                  C(k^{-1}+\operatorname{dist}(\arg s,\pi\mathbb Z))^{-2}
+\]
+by the two simple zeros of \(\sin z/z\) in \(|z|\le\pi\).
+
+There is one point about the root. If it is a degree-two vertex with no shape inputs, its factor is a constant multiple of (5). The two adjacent inverse factors then reduce to one inverse, since their frequencies are opposite. Suppress this vertex for the following count. After this operation \textbf{there are at most \(V-1\) large edges}. To see it, orient each large cut toward the component whose signed sum exceeds \(L/2\). Two disjoint components cannot both have such a sum, since the total positive mass is \(L\). Also two disjoint components cannot both have sum below \(-L/2\). The positive sides of any two cuts are therefore nested. Indeed cuts of a tree are compatible, and the complementary negative sides must intersect as well. All large edges lie on one path. Every vertex on the minimal path containing them either carries shape input or has a branch off the path leading to a vertex with input. For interior vertices this follows from degree at least three when there is no input. It holds also for the endpoints by the same degree bound. Those branches are disjoint. Thus the path contains at most \(V\) vertices and the asserted edge bound follows.
+
+If \(V\ge2\), the angular integral of the product of all inverse bounds on (7) is at most \(C^m k^{2V-3}\). Indeed for \(j\ge1\) large edges integrate \((k^{-1}+\theta)^{-2j}\) from zero to \(\pi/2\), obtaining at most \(k^{2j-1}\). For zero large edges the constant bound suffices, including when \(V=1\).
+
+From the first two sections it follows that a tuple in \(F_k\) costs at most
+\begin{equation*}
+  C^m(2\pi)^{-2k}
+        k^{\max(0,2V-3)} L^{2k-D_*}
+                    \prod_{p\ {\rm inputs}} |n_i|^{a_i}|p_{n_i}|
+                    \prod_{b\ {\rm inputs}} |b_{n_i}| .        
+ \tag{8}\end{equation*}
+We used \((1-1/k)^{-2k}\le16\). Factors exponential in \(m\) are harmless. The base \(2\pi\) in the exponential in \(k\) is important. If all frequencies are zero, only \(b_0\) can occur, only a single vertex can survive, and it contributes at most \(C_0^k\) to \(F_k\). The bounds concern formal coefficients for the given smooth inputs. At each fixed order the sums are absolutely convergent by rapid Fourier decay, so they also follow by approximating the inputs by trigonometric polynomials.
+
+\subsection*{4. The leading square}
+
+The terms with exactly two \(p\) inputs and no \(b\) give precisely
+\begin{equation*}
+                      d_k\langle |p^{(k)}|^2\rangle .          
+ \tag{9}\end{equation*}
+Indeed, with no \(b\) every step power comes from a shift, so the degree of differentiation equals the step order. Equivalently each two-mode coefficient at frequencies \(n,-n\) depends only on \(ns\). A single \(p\) has zero mean contribution, and three or more factors do not affect the quadratic term of the highest differential degree. Each factor \(b\) uses up two step powers without differentiation. Consequently the leading constants are the ones computed at the circle in (1) of the inner hierarchy and (4) of the round calculation,
+\[
+ \begin{aligned}
+ d_k^{\rm in}&=-\frac{9}{2^{2k+3}}[z^{2k+4}](1-z\cot z)^2,\\
+ d_k^{\rm out}&=-\frac{9}{2^{2k+4}}[z^{2k+4}](z/\sin z-\cos z)^2 .
+ \end{aligned}
+\]
+In particular for all sufficiently large \(k\),
+\begin{equation*}
+                            |d_k|\ge c_0 k(2\pi)^{-2k}.        
+ \tag{10}\end{equation*}
+Both squared functions have nearest poles at \(\pm\pi\), double with leading coefficient \(\pi^2\). Subtract their principal parts and use Cauchy on any fixed circle of radius between \(\pi\) and \(2\pi\) to obtain (10).
+
+\subsection*{5. Factorial bounds for the remainder}
+
+All norms and Fourier coefficients use normalized measure. Fix \(J=8\) and put
+\[
+            M_j=R^{(j-J)_+}\frac{j!}{(j+1)^8},\qquad R\ge1 .
+\]
+We will prove \(\|p^{(j)}\|_2\le H M_j\) for all \(j\), with \(H\) and then \(R\) chosen large enough. Constants below can depend on \(H\) and on fixed low norms, never on \(R\) or on \(k\).
+
+Suppose the estimate for \(p\) is known through order \(k-1\). Then
+\begin{equation*}
+                         \|b^{(j)}\|_2\le H' M_j
+                               \qquad (j<k)                    
+ \tag{11}\end{equation*}
+with a fixed \(H'\) for all sufficiently large \(R\). Choose \(H'\) to cover \(j\le J\) and \(4H\|b\|_\infty\). Induct using \(b'=2p'b\). For order \(j>J\), the term \(2p^{(j)}b\) costs at most \(H'M_j/2\). For each remaining pair \(i,j-i\ge1\), put the smaller derivative in sup norm by one additional \(L^2\) derivative. The derivative orders used have combined power of \(R\) at most \(j-J-1\). Indeed if only one exceeds \(J\) it has order at most \(j-1\), and if both exceed \(J\) their total order is at most \(j+1\). The ratio of consecutive factorial weights is bounded below by a positive constant. After the binomial factor \(\binom{j-1}{i-1}\), the factorial and polynomial costs sum to at most \(C j!/(j+1)^8\), since the larger order is at least \(j/2\) and \(\sum_{a\ge1}(a+1)^{-7}<\infty\). The extra factor \(R^{-1}\) proves (11).
+
+Take \(k\) sufficiently large and write
+\[
+                            Z=\max(1,\|p^{(k)}\|_2/(H M_k)).
+\]
+Consider a term of (8) other than (9). The case \(m=1\) has already been treated with all frequencies zero. For \(m=2\) at least one input is \(b\). Partition the indices by their signs, putting zeros in either group. Each group is nonempty. Split \(2k-D_*\) into two nonnegative integers \(s_+,s_-\) as equally as possible. Expand \(L^{s_+}\) by the multinomial formula in the positive frequencies and \(L^{s_-}\) in the absolute negative frequencies. Write \(t_i\ge0\) for the powers so assigned, with sum \(s_\pm\) in the respective group. Use \(a_i=0\) for \(b\) inputs in this section. The required derivative order at each slot is
+\[
+                            l_i=t_i+a_i.
+\]
+Select a slot of largest \(l_i\) in each group. In the sum over frequencies bound those two factors in \(\ell^2\). The remaining factors use \(\ell^1\), available by one additional \(L^2\) derivative and Cauchy--Schwarz. Indeed for each fixed choice of the remaining frequencies the two selected frequencies have fixed sum. This costs
+\begin{equation*}
+             C^m Z^2 R^{E}
+                    \prod_i\frac{(l_i+\delta_i)!}
+                                     {(l_i+\delta_i+1)^8},
+            \quad E=\sum_i(l_i+\delta_i-J)_+,                  
+ \tag{12}\end{equation*}
+where \(\delta_i=0\) at the two selected slots and \(1\) elsewhere. To justify the orders, if \(D_*\ge4\) then \(s_\pm\le k-2\). For \(D_*=3\) every \(a_i\le1\) and \(s_\pm\le k-1\). The cases \(D_*=2\) are already excluded. In particular no selected \(b\) needs order \(k\). Every unselected \(l_i\) is at most \(k/2+2\), because another slot in the same group has at least that order and the two original exponents sum to at most \(k\). Thus only the two selected \(p\) slots can require the factor \(Z\).
+
+The following slack estimate holds for all large \(k\),
+\begin{equation*}
+                            E\le 2(k-J)-m/4 .                  
+ \tag{13}\end{equation*}
+In fact \(\sum_i l_i=2k-2\#b\). Call a slot active if \(l_i+\delta_i>J\). If at most one slot is active, then \(E\le k-J\), sufficient since \(m\le2k\). If at least three slots are active, each active slot spends at least \(J-1\) powers out of the budget \(2k\), and each other slot spends at least one, since it either has a \(p\) derivative or uses the two powers for \(b\). The loss is at least \(3(J-1)+(m-3)\). If exactly two slots are active in the same group their orders before adding \(\delta_i\) sum to at most \(k+4\), sufficient again. If one is active in each group and either is unselected, that one has \(l_i=J\) since the selected slot of that group is inactive. Its contribution to \(E\) is one. Finally if both are selected, the loss is at least \(2J+(m-2)\), sufficient for \(m\ge3\). For \(m=2\) the \(b\) input gives two more lost powers. This proves (13).
+
+To sum the remaining terms of (12), include the multinomial factors. In each group of total exponent \(s_\pm\), the factorial cost after division by \(\prod t_i!\) is bounded by
+\[
+              C^m\prod_i (t_i+1)^{a_i+\delta_i-8}.
+\]
+At its selected slot \(t_i+1\ge(s_\pm+1)/(3m)\). Sum independently in the other slots using the exponent at most \(-5\). The selected exponent is determined by the group sum. Including the choice of selected slot and its numerator \(s_\pm!\), this gives at most
+\[
+                         C^m s_\pm! (s_\pm+1)^{2-8}.
+\]
+The product over the two groups, compared with \((k!)^2/(k+1)^{16}\), costs at most \(C^m k^{4-D_*}\). Indeed \(s_++s_-=2k-D_*\), \(k!/s!\ge(k/\exp(1))^{k-s}\) for \(0\le s\le k\) by the geometric mean of the largest factors, and \((k+1)/(s_\pm+1)\le D_*+1\le2m+1\). There are at most \(2^m\) choices of sign groups.
+
+Together with (8) and (10), the remaining power of \(k\) after division by \(|d_k|\) is at most
+\[
+                   \max(0,2V-3)+4-D_*-1\le0.
+\]
+For \(V\ge2\) use \(D_*\ge2V\), and for \(V=1\) use \(D_*\ge3\) in the terms under consideration. The result for all remainders, including the tree counts, is
+\begin{equation*}
+    |F_k-d_k\|p^{(k)}\|_2^2|
+      \le C_0^k+ |d_k| Z^2 M_k^2
+                            \sum_{m=2}^{2k} C_1^m R^{-m/4}.   
+ \tag{14}\end{equation*}
+
+\subsection*{6. Conclusion}
+
+Choose the starting order of induction large enough for (10) and the elementary estimates above. Fix \(H\ge1\) to cover all earlier derivative orders. Choose \(R\) sufficiently large for (11), and so the sum in (14) is at most \(H^2/4\). By (1), (10) and the definition of \(M_k\), increasing \(R\) further gives
+\[
+                          |F_k|+C_0^k\le |d_k| H^2 M_k^2/4
+\]
+throughout the induction range. This is possible uniformly since the starting order can be chosen larger than \(2J\). Equation (14) would contradict \(Z>1\). Thus the induction closes.
+
+It follows that \(p\) is real analytic, by the derivative bounds and one-dimensional Sobolev embedding followed by Taylor's theorem. The relations \(\theta'=e^p\) and \(r=c^3e^{-3p}\) give analytic angle parametrizations and an analytic positively curved boundary. This proves the theorem.
+\section{Formal Convergence Implies a Full Invariant Grazing Annulus}
+
+
+\subsection*{1. Statements}
+
+Let a bounded convex plane domain have smooth boundary of everywhere positive curvature. Use the formal Mather expansion at rotation zero, in each length model separately. We use negative maximal inscribed length per step and positive minimal circumscribed length per step as in \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-8134}{PC-8134}.
+
+\textbf{Theorem 1.} If the formal series converges on a neighborhood of zero, the boundary is real analytic and there is a full grazing annulus continuously foliated by individually invariant essential circles. On each small closed band of steps \([\delta,2\delta]\), the dynamics is canonically conjugate there to the twist given by the convergent series after subtracting the perimeter term.
+
+\textbf{Corollary, using the phase-foliation theorem.} In the ordinary inner billiard, a smooth table of positive curvature has convergent formal action if and only if it is an ellipse, including the disk. In particular the answer to the inner question in PC-8134 is affirmative for every eccentricity, without proximity, symmetry or a priori analyticity. In fact equality of the full series gives congruence.
+
+For this corollary we use \href{https://github.com/openai/math/tree/main/preprints/Continuous-Phase-Foliations-Create-Analytic-Caustic-Collars-September-24-2026}{Continuous Phase Foliations Create Analytic Caustic Collars, Theorem 1.1}, a September 2026 preprint relying in turn on \href{https://github.com/openai/math/tree/main/preprints/Rigidity-of-Smooth-Billiards-with-a-Continuous-Caustic-Collar-September-24-2026}{the physical collar theorem}. Theorem 1 is independent of these preprints. For the outer-length action it proves the full invariant collar. The cited classification concerns the inner billiard only.
+
+The argument uses the analytic regularity calculation to pass from the numerical coefficients to analyticity of the table. We give the rest as a theorem for generating functions. A formal identity will first give an \textbf{exact} identity of holomorphic actions for complex step. A second-order calculation at complex steps close to rationals then gives quantitative bounds for every resonance. Iterating on a band removes them all. Complex extensions of the action have also been considered by \href{https://arxiv.org/pdf/2003.01402}{Carminati, Marmi, Sauzin and Sorrentino} for standard-like maps at Diophantine frequencies. Here we start at the rational boundary step zero and use no given action values on an interval or on a set of irrational steps.
+
+\subsection*{2. The analytic generating function}
+
+Take analytic \(S(x,X)\), invariant under translating both entries by \(2\pi\), on a neighborhood of the diagonal. Its real transitions are given by
+\[
+                           t=-S_1(x,X),\qquad T=S_2(x,X).
+\]
+Suppose
+\begin{equation*}
+             S(x,x+w)=A w^3+O(w^5),\qquad A>0                 
+ \tag{2}\end{equation*}
+with \(A\) constant. Then \(-S_{12}(x,x+w)=6Aw+O(w^3)\), and small positive \(t\) corresponds to small positive \(w\). Define the formal mean action \(g(w)\) by evaluating
+\begin{equation*}
+        \langle S(x+y(x),x+w+y(x+w))\rangle                   
+ \tag{3}\end{equation*}
+at the formal stationary solution with zero mean and \(y=O(w^2)\). Averages on the circle use normalized measure. The stationary equation divided by \(w^3\) has at \(y=w=0\) the mean-zero linearization \(-6A\partial_x^2\). This follows by expanding (3) to leading order \(A w^3\langle(1+y')^3\rangle\). The projected equation suffices, since invariance under translation of the input gives zero pairing of the Euler derivative with \(1+y'\). Thus the solution exists uniquely as a formal series with analytic coefficients, and \(g=Aw^3+O(w^5)\).
+
+\textbf{Theorem 2.} Under (2), if \(g\) converges near zero, for every small positive \(\delta\) there is a canonical \(C^1\) embedding \(\Phi_\delta\) on a neighborhood of the band \(t=g'(w)\), \(\delta\le w\le2\delta\), satisfying
+\begin{equation*}
+          \mathcal B(\Phi_\delta(x,g'(w)))
+                          =\Phi_\delta(x+w,g'(w)),            
+ \tag{4}\end{equation*}
+where \(\mathcal B\) is the map generated by \(S\). In \((x,t/\delta^2)\) coordinates the embedding differs from the identity by \(O(\delta^2)\) in \(C^1\).
+
+\subsubsection*{Preparation and exact coordinate changes}
+
+We record some facts also used in §5 of the unmarked ellipse calculation. Take the Hamiltonian flow \(\psi_\lambda=(\rho_\lambda,\sigma_\lambda)\) generated by \((\chi_t,-\chi_x)\) for a periodic \(\chi(x,t)\). Use old coordinates equal to \(\psi_\lambda\) of the new ones. Put
+\[
+ J_\lambda=\int_0^\lambda(t\chi_t-\chi)\circ\psi_u\,du.
+\]
+For fixed new endpoints solve for \(t,T\) in
+\begin{equation*}
+ \begin{split}
+ \sigma_\lambda(x,t)&=-S_1(\rho_\lambda(x,t),\rho_\lambda(X,T)),\\
+ \sigma_\lambda(X,T)&= S_2(\rho_\lambda(x,t),\rho_\lambda(X,T)).
+ \end{split}                                                    
+ \tag{5}\end{equation*}
+The transformed function and its derivative in \(\lambda\) are
+\begin{equation*}
+ \begin{split}
+ S_\lambda(x,X)&= S(\rho_\lambda(x,t),\rho_\lambda(X,T))
+                                    +J_\lambda(x,t)-J_\lambda(X,T),\\
+ \partial_\lambda S_\lambda&=\chi(X,T)-\chi(x,t).
+ \end{split}                                                    
+ \tag{6}\end{equation*}
+Indeed the pullback of \(t\,dx\) differs by \(dJ_\lambda\). This gives the first identity with the correct endpoint derivatives. Differentiating at fixed endpoints cancels all terms involving derivatives of \(t,T\) by (5). Constancy of \(\chi\) along its flow gives the second identity. Both formulas hold on the complex domains where (5) is solved below.
+
+These changes preserve the action of stationary lifts when the transformed pairs remain in the domains of (5). At a critical lift the outgoing and incoming momenta at each point agree. Transforming the points gives the new lift satisfying its Euler equation and preserves (3) by the cancelling increments of \(J_\lambda\). A constant translation of the input restores zero mean. In the formal case this reasoning applies by expansion in \(w\), including any coordinate change analytic in the scaled variables below.
+
+We can prepare the generating function so that
+\begin{equation*}
+                         S(x,x+w)=g(w)+O(w^P)                 
+ \tag{7}\end{equation*}
+for any fixed integer \(P\). If the difference starts with \(w^a F(x)\), \(a\ge5\), its mean at this order is zero. Indeed the Euler derivative at \(y=0\) is \(O(w^a)\) because the \(w\)-derivatives in the two endpoint terms are differenced over a step. Thus \(y=O(w^{a-3})\), and stationarization changes the mean by \(O(w^{2a-3})\). Now take a periodic primitive \(h'=-F\) and set
+\(\chi(x,g'(v))=v^{a-1}h(x)\).
+Use the inverse branch \(v>0\) at positive momentum. In (5) set \(X=x+w,\ t=w^2 u,\ T=w^2 U\). The function \(\chi(x,w^2u)\) is \(w^{a-1}\) times an analytic function of \(x,w,u\) near \(u=3A\), since \(v/w\) is analytic there with positive value for positive real variables. The scaled flow is the identity plus \(O(w^{a-3})\) with all fixed derivatives in \(x,u\). Hence dividing (5) by \(w^2\) gives an analytic system with identity linearization in \(u,U\) at zero and solution initially \(u=U=3A\). In particular \(S_\lambda(x,x+w)\) is analytic across \(w=0\). These formulas give the formal change on the stationary lift as well, since its steps are \(w+O(w^3)\) and its momenta divided by \(w^2\) start at \(3A\).
+
+For the order estimate in (6), the two old angles change by \(O(w^{a-3})\), so the momenta differ from \(g'(w)\) by \(O(w^{a-2})\) at first, using \(g''=O(w)\). This already implies \(u-U=O(w^{a-4})\). The difference of the two angular changes is consequently \(O(w^{a-2})\), by the scaled first derivatives and \(a\ge5\). Substitution in (5) gives \(t,T=g'(w)+O(w^{a-1})\). In (6) replacing them by \(g'(w)\) costs \(O(w^{2a-4})\), since \(\chi_t=O(w^{a-3})\). Integrating gives
+\[
+                  S_1^{\rm new}-S=w^{a-1}(h(x+w)-h(x))
+                                               +O(w^{2a-4}),
+\]
+where \(S_1^{\rm new}\) denotes the value at time one. This raises \(a\) and proves (7). The finite preparation changes scaled coordinates on any such band by \(O(\delta^2)\) with all fixed derivatives. We use \(S\) again for the prepared function, whose formal action is still \(g\).
+
+\subsection*{3. An exact identity for nonreal steps}
+
+In this section assume \(P\ge30\). The sizes of the step disk and of the angular strip may depend on this fixed preparation. Write \(f(x,w)=S(x,x+w)-g(w)\), so \(f=O(w^P)\). We prove that there exists a small analytic stationary lift for
+\begin{equation*}
+                  0<|w|<r,\qquad \Im w>|w|^2,                 
+ \tag{8}\end{equation*}
+whose mean action is \textbf{exactly} \(g(w)\).
+
+\subsubsection*{A bounded inverse for the three translates}
+
+For a positive width \(b\) use the Wiener norm
+\(\|u\|_b=\sum_k |u_k|e^{b|k|}\).
+It is an algebra norm. Treat the triple \((y_-,y,y_+)\) of translates by \(-w,0,w\) as the unknowns with the maximum of the three norms. Use a fixed sufficiently small \(b\). Write the Euler expression
+\[
+   S_1(x+y,x+w+y_+)+S_2(x-w+y_-,x+y)
+                  =g''(w)(2y-y_--y_+)+E(y_-,y,y_+).
+\]
+Here \(E(0)=O(|w|^{P-1})\). On the ball of radius \(|w|^8\) the Lipschitz constant of \(E\) is at most \(C(|w|^{P-2}+|w|^8)\). This follows by the Taylor expansion of \(g'\), and the analytic composition estimate for \(f\) and its first derivatives. Explicitly an analytic function bounded on a wider angular strip has Fourier coefficients bounded by that supremum times the exponential at the wider width. Substitution \(x+y\) costs at most \(\exp(|k|\|y\|_b)\) in the \(k\)-th factor besides the ordinary weight. Use a Cauchy disk of radius \(|w|/2\) in the displacement variable, with the factor \(O(|w|^P)\). The shifted base \(x-w\) stays in the wider strip.
+
+For \(k\ne0,\ j=-1,0,1\), multiply the \(k\)-th Fourier coefficient of \(-E\) by
+\begin{equation*}
+           \frac{\exp(ijkw)}{g''(w)(2-\exp(ikw)-\exp(-ikw))}.  
+ \tag{9}\end{equation*}
+Set the output at zero frequency to zero. The outputs are automatically translates. All multipliers are bounded by \(C|w|^{-5}\) in (8), since after removing the exponentially larger factor the reciprocal costs at most \((1-\exp(-|k|\Im w))^{-2}\), and \(|g''|\asymp|w|\). We obtain a contraction on the indicated ball. Its fixed point has norm \(O(|w|^{P-6})\). The solution is holomorphic in \(w\) there by iteration, or on a slightly narrower angular strip by normal convergence. All translation identities hold by Fourier series. The remaining constant Euler term is zero as in (3), by shifting the integration variable on a strip and pairing with \(1+y'\). Denote the mean action by \(B(w)\).
+
+For \(K\ge1\) the same construction keeping only \(0<|k|\le K\) in the output of (9) works on the entire punctured disk
+\begin{equation*}
+                              |w|<r/K                          
+ \tag{10}\end{equation*}
+with \(r\) sufficiently small. The multipliers there are bounded by \(C|w|^{-3}\), by the simple zero of \(\sin z\) at zero. The fixed point and its mean action \(B_K\) extend analytically through zero by boundedness. Their Taylor series are the solutions of the projected finite-frequency equation and its stationary value. For each fixed Taylor order the coefficients converge to the full formal coefficients as \(K\to\infty\). Indeed the normalized Euler equation determines them recursively by the same base inverse of \(-6A\partial_x^2\) on retained modes and finite differentiations and products of lower coefficients. Fourier projections converge in each smooth norm on smooth inputs and the recursion is continuous in these norms, allowing the finite losses of derivatives at each fixed step.
+
+\subsubsection*{Exponential precision and uniqueness}
+
+There are constants \(C,c>0\) such that
+\begin{equation*}
+ \begin{array}{ll}
+ |B_{K+1}-B_K|\le C e^{-cK},& |w|\le r/(K+1),\\
+ |B-B_K|\le C e^{-cK},& w\text{ in (8)},\quad |w|\le r/K .
+ \end{array}                                                    
+ \tag{11}\end{equation*}
+Shrink \(r\) if needed. To prove this in the fixed-point equations, take the larger solution and estimate its omitted modes in the norm of width \(b/2\). Their norm is \(O(e^{-b K/2})\). On the retained modes the two contractions have the identical formula. The contraction constant is less than \(1/2\) also in the smaller norm. This bounds the full difference, and substitution in (3) gives (11).
+
+For \(w\) in (8) close to zero choose \(K=\lfloor r/(4|w|)\rfloor\) and \(J=\lfloor c_1 K\rfloor\) with a sufficiently small fixed \(c_1>0\). Both \(B_K\) and \(g\) have bounded size on \(|z|\le 2|w|\), so the Taylor tails beyond \(J\) cost \(O(2^{-J})\) at \(w\). Through order \(J\), use the limit of the Taylor coefficients and telescope the first estimate of (11) with Cauchy on its disk. The total cost after evaluation at \(w\) is at most
+\[
+          C\sum_{l\ge K} e^{-cl}\sum_{a=0}^J
+                            \left(\frac{(l+1)|w|}{r}\right)^a
+                          \le C' e^{-c'K}.
+\]
+For instance use \(\log^+((l+1)/(4K))\le(l+1)/K\) and take \(c_1<c/4\). The second estimate of (11) gives
+\begin{equation*}
+                         |B(w)-g(w)|\le C e^{-c_2/|w|}.        
+ \tag{12}\end{equation*}
+
+The change \(z=-1/w\) maps the domain in (8) to \(\Im z>1,\ |z|>1/r\). The transformed difference is holomorphic on a whole upper half-plane and bounded there by \(C e^{-c_2|z|}\). Such a function must vanish. Indeed for a horizontal line at height \(a\) inside that half-plane take the Fourier transform in \(\Re z\). It extends holomorphically to a strip of frequencies by exponential decay. At any negative real frequency, move the line in the integral with factor \(e^{-i\xi z}\) upward to infinity. The vertical contributions vanish by the same decay, and the integral tends to zero. Thus the transform vanishes identically and so does the difference. By continuation,
+\begin{equation*}
+                             B(w)=g(w)\quad\text{in (8)}.      
+ \tag{13}\end{equation*}
+The two signs of the real part in (8) are important. The analytic generating function across zero supplies them both.
+
+\subsection*{4. A quantitative step on a fixed band}
+
+Now fix a sufficiently small \(\delta>0\). Start with \(I_0=[\delta/2,3\delta]\),
+\[
+    d_0=\delta/10^5,\qquad b_0>0,\qquad d_n=16^{-n}d_0,\quad b_n=16^{-n}b_0 .
+\]
+Take \(100b_0\) smaller than an available analytic strip and take \(\delta\) small enough that \(100d_n<b_n\). The next interval \(I_{n+1}\) removes \(100d_n\) from each end of \(I_n\). All intervals contain \([3\delta/4,5\delta/2]\). At step \(n\) abbreviate \(d=d_n,b=b_n,I=I_n\), and \(I^{[j]}\) for \(I\) trimmed by \(jd\) on each end. Write
+\[
+ a=1/40,\qquad
+ \epsilon=\epsilon_n=\delta^{M(1+a/8)^n},\qquad h=\epsilon^a .
+\]
+Here \(M\) is a sufficiently large fixed integer, and (7) is taken with \(P=2M\). We use \(O_*(D)\) to mean a bound \(C(\delta d b)^{-C_0}D\). The exponent \(C_0\) is fixed, independent of \(M,n,\delta\), and may increase finitely often in the argument of this section. Constants \(C\) may depend on the chosen finite preparation. Such losses use at most \(\epsilon^{-a/100}\) in each final inequality, by choosing \(M\) sufficiently large and then \(\delta\) sufficiently small. Indeed \(1+n\le C_a(1+a/8)^n\) and \(\log(1/d)+\log(1/b)\le C(1+n)+\log(1/\delta)+|\log b_0|\). Exponents here arise only from a fixed number of derivatives and products, reciprocal \(g''\), strip sums of bounded polynomial degree, and fixed domain margins. In particular \(h\ll d^j b^j\) for all fixed small orders \(j\) used below.
+
+The inductive assumptions on the current \(S\) are
+
+\begin{enumerate}
+  \item \(S(x,x+w)=g(w)+f(x,w)\), real on real arguments, with \(f\) analytic and bounded by \(\epsilon\) for
+\end{enumerate}
+\[
+                    |\Im x|<100b,\quad \Re w\in I,\quad
+                                      |\Im w|<100d .
+\]
+\begin{enumerate}
+  \item The small stationary lift constructed below has mean action \(g(w)\) on
+\end{enumerate}
+\begin{equation*}
+                 \Re w\in I^{[5]},\qquad h<\Im w<30d .         
+ \tag{14}\end{equation*}
+
+As usual analytic statements on closed real endpoints can use their interiors and take limits, or use the spare margins in the construction. The first assumption is immediate initially by (7). We verify the second after constructing the branch.
+
+\subsubsection*{The branch and its action to second order}
+
+For \(w\) in (14) put \(v=\Im w\). Use the same contraction (9), now with width \(20b\) and ball of radius \(\epsilon^{1/2}\) in the triple norm. Its multipliers cost \(O_*(v^{-2})\), since \(|g''|\asymp\delta\) throughout the step domain. At zero the Euler derivative is
+\[
+              F(x,w)=f_x(x,w)-f_w(x,w)+f_w(x-w,w).
+\]
+Its norm is \(O_*(\epsilon)\). The Lipschitz constant in the remainder \(E\) is \(O_*(\epsilon^{1/2}+\epsilon)\), by Cauchy on the available margins and the Fourier composition bound of §3. Thus the fixed point exists uniquely in this ball. Initially on the overlap with (8), for example at \(10d_0<\Im w<20d_0\), it is the solution of §3. Indeed that solution has size \(O(\delta^{P-6})\) in a fixed width, which we take larger than \(20b_0\). The initial equality in (14) follows by analytic continuation from (13).
+
+The triple has norm \(O_*(\epsilon v^{-2})\). Its difference from the first iterate, given by (9) applied to \(-F\), has norm \(O_*(\epsilon^2 v^{-6})\), by the analytic quadratic remainder and the \(O_*(\epsilon)\) linear terms from \(f\). The Taylor expansion of (3) through degree two in the small perturbation now gives, on (14),
+\begin{equation*}
+             2 g''(w) f_0(w)
+           =\sum_{k\ne0}
+            \frac{F_k(w)F_{-k}(w)}
+                       {(\exp(ikw)-1)(\exp(-ikw)-1)}
+                           +O_*(\epsilon^3 v^{-8}),             
+ \tag{15}\end{equation*}
+where
+\[
+          F_k=ik f_k+(\exp(-ikw)-1)f'_k .
+\]
+Here \(f_k\) are Fourier coefficients in \(x\), and prime means \(w\)-derivative. In detail the constant in the expansion is \(g+f_0\), the linear term is \(\langle Fy\rangle\) and the principal quadratic term is
+\(\tfrac12g''\langle(y_+-y)^2\rangle\).
+The remaining terms cost \(O_*(\epsilon\|Y\|^2+\|Y\|^3)\) for the triple norm \(\|Y\|\). Replacing \(Y\) by its first iterate costs \(O_*(\epsilon^3 v^{-8})\). The stationary quadratic value then gives (15) using the second inductive assumption. All contour translations in these identities fit inside the indicated strips. Exponential decay in \(k\) pays for the shifts.
+
+\subsubsection*{Control of the mean through the real interval}
+
+Equation (15) gives
+\[
+                            |f_0(w)|\le O_*(\epsilon^2 v^{-2})
+\]
+on (14), since \(\epsilon v^{-6}\le1\). Reflection by conjugation gives the lower half. We need the corresponding estimate throughout a narrower strip,
+\begin{equation*}
+            |f_0(w)|\le O_*(\epsilon^2)
+              \quad(\Re w\in I^{[10]},\ |\Im w|\le 20d).      
+ \tag{16}\end{equation*}
+For \(|\Im w|\ge d/2\) this is immediate. Otherwise use subharmonicity of \(\log |f_0|\) on the circle of radius \(2d\) about \(w\). On the arc where \(|\Im z|\le h\), of relative length \(O(h/d)\), use \(|f_0|\le\epsilon\). On the rest use the estimate just proved. The mean of \(\log^+(d/|\Im z|)\) stays bounded uniformly since the two zeros of \(\Im w+2d\sin\theta\) are uniformly simple after division by \(d\). Thus the loss in the mean besides \(\log(C(\delta d b)^{-C_0})\) is bounded by \(C+C(h/d)\log(1/\epsilon)\), uniformly bounded. This proves (16), including the trivial case \(f_0\equiv0\).
+
+\subsubsection*{A measurement immediately above each resonance}
+
+Let \(H=\lfloor h^{-1/10}\rfloor\). Consider any real \(w_0\in I^{[15]}\) with \(\exp(ik w_0)=1\) for some \(0<|k|\le H\). Use (15) at \(w=w_0+2ih\), multiplying it by \((2ih)^2\). Its left side is \(O_*(\epsilon^2 h^2)\) by (16). The error is \(O_*(\epsilon^3 h^{-6})\). Frequencies beyond \(H\) contribute \(O_*(\epsilon^2 h^2)\), by the exponential Fourier bounds and the divisor estimate. For example \(|F_k|\le O_*(\epsilon e^{-70b|k|})\), and \(\exp(-bH)\le C b^{-30}h^3\) for sufficiently small \(\delta\).
+
+At nonresonant \(0<|k|\le H\), the real divisor has modulus at least \(c/H\) because the reduced denominator of \(w_0/(2\pi)\) is at most \(H\). The same bound up to a constant holds at the displaced point since \(Hh\ll H^{-1}\). These terms cost \(O_*(\epsilon^2 h^2 H^2)\) together. At a resonant \(k\) the corresponding term after multiplication equals
+\[
+                  |f_k(w_0)|^2
+                       + O_*(\epsilon^2 h\, e^{-50b|k|}).
+\]
+Indeed the product in the denominator is \(-4\sinh^2(kh)\). At the real step \(F_k=ik f_k\), \(F_{-k}=-ik\overline{f_k}\). Use Taylor to first order on the short segment, with fixed polynomial costs in \(k\) absorbed by the angular strip. The leading sign is positive for every resonant index. Summing yields
+\begin{equation*}
+        |f_k(w_0)|\le O_*(\epsilon^{1+a/2})
+            \quad\text{if }\ \exp(ik w_0)=1,\quad k\ne0,
+                            \qquad w_0\in I^{[15]}.             
+ \tag{17}\end{equation*}
+For \(|k|>H\) this follows directly from Fourier decay. We used \(\epsilon h^{-6}\le h\). In particular the estimate needs no arithmetic restriction at the center of a measurement.
+
+\subsubsection*{Removing the small divisors analytically}
+
+For each \(k\ne0\) use the set \(Z_k\) of real roots \(\xi\) of \(\exp(ik\xi)=1\) in \(I^{[15]}\). Put
+\begin{equation*}
+  R_k(w)=\frac{f_k(w)}{\exp(ikw)-1}
+              -\sum_{\xi\in Z_k}\frac{f_k(\xi)}{ik(w-\xi)},
+       \qquad
+        \chi(x,g'(w))=-\sum_{k\ne0} R_k(w)e^{ikx}.            
+ \tag{18}\end{equation*}
+Each \(R_k\) is holomorphic on \(\Re w\in I^{[20]},|\Im w|<20d\) with the removable values filled in. It has bound
+\[
+                         |R_k|\le O_*(\epsilon e^{-80b|k|}).
+\]
+To see this, near a root at distance at most \(\min(d,1/|k|)\) subtract its own principal part first. Use boundedness of \(1/(e^z-1)-1/z\) on \(|z|\le1\) and the bound for the first derivative of \(f_k\). Every other subtracted fraction costs at most the size of its numerator times \(C/d\), and there are \(O(1+|k|)\) of them. Away from those disks the reciprocal divisor costs at most \(C/d\) by the elementary sine and hyperbolic sine formula, or by direct bounds when \(|k\Im w|\ge1\). The margin removes any issue from roots outside \(Z_k\). Start with Fourier width \(95b\) to absorb these polynomial losses. The resulting \(\chi\) is real on the real domain.
+
+On \(\Re w\in I^{[25]},|\Im w|<15d,|\Im x|<20b\),
+\begin{equation*}
+      f(x,w)+\chi(x+w,g'(w))-\chi(x,g'(w))
+                              =O_*(\epsilon^{1+a/4}).           
+ \tag{19}\end{equation*}
+Indeed the mean is controlled by (16). In the remaining terms of (18) the factor \((e^{ikw}-1)/(ik(w-\xi))\) is bounded by \(\exp(|k||\Im w|)\) by integration on the segment from \(\xi\). By (17) and the direct exponential estimate, their geometric mean gives
+\(|f_k(\xi)|\le O_*(\epsilon^{1+a/4}e^{-45b|k|})\).
+This proves (19) by normal summation.
+
+\subsubsection*{The coordinate change and the next identity}
+
+The variable \(t=g'(w)\) in (18) is valid throughout the working rectangle. Indeed \(\Re g''(w)\ge c\delta\) there, giving injectivity and the lower distance bound \(c\delta |w_1-w_2|\) by integrating on segments. Thus a margin of order \(d\) in \(w\) supplies one of order \(\delta d\) in \(t\). Formula (18) gives \(\chi=O_*(\epsilon)\) with its first four derivatives on smaller rectangles, for example \(\Re w\in I^{[30]},|\Im w|<14d,|\Im x|<40b\). Use (5)--(6) on the domain of the first inductive assumption for step \(n+1\), with room to spare. There \(|\Im w|\le100d/16,\ |\Im x|\le100b/16\).
+
+The time-\(\lambda\) flow for \(0\le\lambda\le1\) is the identity plus \(O_*(\epsilon)\) with two derivatives, by integration of its equations and the first two variational equations. The same bounds hold for its inverse. In (5) move \(\sigma_\lambda-t\) and \(\sigma_\lambda-T\) to the right. The resulting map sends the ball of radius \(\epsilon^{1/2}\) about \(t=T=g'(w)\) into the concentric ball of radius \(O_*(\epsilon)\), with Lipschitz constant \(O_*(\epsilon)\) in \(t,T\). Indeed the angular derivatives of \(S\) are \((-g',g')+O_*(\epsilon)\), its Hessian is bounded, and the angular shifts and their derivatives in momentum are \(O_*(\epsilon)\). All arguments remain in the stated larger rectangles. This proves unique analytic solvability there. In (6), replacing \(t,T\) by \(g'(w)\) costs \(O_*(\epsilon^2)\). By (19) the next error has supremum
+\[
+               O_*(\epsilon^{1+a/4}+\epsilon^2)
+                     \le\epsilon^{1+a/8}=\epsilon_{n+1}.
+\]
+This proves the next first assumption.
+
+For the second assumption at \(n+1\) consider first the overlap
+\[
+       \Re w\in I_{n+1}^{[5]},\qquad
+                           10d_{n+1}<\Im w<20d_{n+1}.
+\]
+On this set the preceding stationary lift differs from \(x\) by \(O_*(\epsilon)\), since \(v>d_n/2\). Its momentum \(t(x)=-S_1(x+y,x+w+y_+)\) equals \(g'(w)+O_*(\epsilon)\) on the available strip. The inverse flow transforms each of these points into one with the same bounds. The transformed step is \(w+O_*(\epsilon)\). At this step the transformed points solve (5) within the ball of uniqueness just used. The strip for this operation may be restricted from \(20b_n\) to \(5b_n\), leaving enough width for the translates and the next contraction of width \(20b_{n+1}\). In detail all required shifts at the overlap have imaginary parts at most \(20d_{n+1}\), much smaller than \(b_n\). The transformed lift is \(x+\widetilde y(x)\). Replace the input \(x\) by \(x-\langle\widetilde y\rangle\) to normalize it. This complex translation is \(O_*(\epsilon)\) and preserves the mean by contour translation. The triple then has norm \(O_*(\epsilon)<\epsilon_{n+1}^{1/2}\) at the next width by elementary Fourier bounds. Agreement of the momentum at successive endpoints proves its stationary equation. Thus it is exactly the next small branch, and (6) gives it the same mean \(g\). Holomorphic continuation over the connected domain (14) at \(n+1\) completes the induction.
+
+\subsection*{5. The invariant annulus}
+
+On the fixed interior band \(9\delta/10\le w\le21\delta/10\) compose the finite preparation with all the successive time-one maps, in the order sending the newest coordinates back to the original ones. The tails of the changes after step \(n\) have size bounded by a constant times \(\epsilon_n^{1/2}\), including first and second derivatives in scaled \((x,t/\delta^2)\) coordinates. Indeed each term has bound \(O_*(\epsilon_n)\), the sequence decays faster than geometrically, and the derivative products are bounded by the product of \(1+O_*(\epsilon_n)\). The second derivative estimate follows by the chain rule. These changes fit inside the available margins, so the compositions are well-defined and converge in \(C^1\). The limiting map preserves area. It differs in the scaled \(C^1\) norm from the identity by \(O(\delta^2)\), including the preparation. On the lifted strip this gives injectivity by integration on segments and then on the cylinder by equivariance. Thus the limit is an embedding.
+
+The generating functions at the successive steps converge to \(g(w)\) with one derivative on the real interior band, by the first inductive assumption and Cauchy estimates. Passing to the limit in their conjugated transitions gives (4). This proves Theorem 2.
+
+For completeness, take overlapping bands with \(\delta_j=\delta_0(2/3)^j\). For fixed \(w\) each image in (4) is an essential graph over the original \(x\), by the \(C^1\) estimate. At common irrational steps, meaning \(w/(2\pi)\) irrational, the graphs agree. If they intersect, the common orbit is dense on both. If disjoint, the lifted angular map of the upper graph is strictly larger at every point by positive twist. Conjugate the lower by its increasing angular coordinate in (4), giving translation by \(w\). The upper in the very same coordinate then advances by at least \(w+\eta\) for some \(\eta>0\), contrary to its translation number \(w\). All lifts here have the small positive increment. Agreement at rational overlaps follows by continuity. Graphs for distinct steps cannot meet since an orbit would have two translation numbers.
+
+At each original angle the graph height increases continuously with \(w\), by the scaled \(C^1\) bound on every band, and tends to zero. Hence the continuous graphs foliate the entire open annulus below a fixed small-step graph and above the zero section. The parametrization is a homeomorphism by strict monotonicity in the height. Each leaf is invariant by (4).
+
+\subsection*{6. Application to the two billiards}
+
+By analytic regularity the hypotheses of Theorem 1 give an analytic boundary. Use the increments and coordinate of §1 there as \(S\). Both satisfy (2) by the analytic formulas (2) in that note, including the absence of a fourth coefficient. Their formal stationary actions are the given convergent series after removing the signed linear term and dividing by \(c^3\). The latter normalization rescales momenta by the same fixed positive factor. In the inner case the original momentum before that rescaling is the boundary speed times \(1-\cos\alpha\), for outgoing angle \(\alpha\) from the positive tangent. This follows by differentiating the arc minus chord. Thus small positive momentum gives precisely the grazing phase end. In the outer-length case the tangent-distance sum generates the billiard by \href{https://arxiv.org/pdf/2504.11915}{Baracco, Bernardi and Fierobe, §3}. Removing the arc subtracts a primitive difference and does not affect the angular dynamics. The twist and cubic term identify the outer grazing end in the same way. Theorem 2 proves Theorem 1.
+
+An ellipse has convergent formal series in each model. For the outer action see §3 of the Jacobi calculation, and for the inner one use the analytic lifts at zero in §2 of the inner calculation. The disk formulas are elementary. For the inner action the phase-foliation theorem cited in §1 applies to precisely the full annulus just obtained. Hence the table must be an ellipse. To recover the ellipse up to congruence, the first two nonzero coefficients suffice by \href{https://arxiv.org/pdf/1309.1008}{Sorrentino, Proposition 1}, or use the following direct argument. For semiaxes \(a\ge b\), the two coefficients give the perimeter and \(c=\langle r^{1/3}\rangle\). By \(r=(ab)^2/H^3\), where \(H=(a^2\cos^2\theta+b^2\sin^2\theta)^{1/2}\), the latter equals \((ab)^{2/3}\langle1/H\rangle\). An explicit monotonicity verification is given below.
+
+Normalize \(R=r/\langle r\rangle\). With \(u=1-b^2/a^2\) and \(X=\sin^2\theta\), the density \(R\) is the normalization to mean one of \((1-uX)^{-3/2}\). Relative to uniform angular measure,
+\[
+ \frac{d}{du}\langle R^{1/3}\rangle
+    =\tfrac13\operatorname{Cov}_{R}
+              \left(R^{-2/3},\frac{3X}{2(1-uX)}\right)<0
+                                          \qquad (0<u<1).
+\]
+Indeed the first factor is strictly decreasing in \(X\), the second strictly increasing, so the two-copy covariance identity gives the strict sign. Continuity includes the disk. Since \(\langle r\rangle\) is fixed by the perimeter, \(c\) now determines \(u\) and the perimeter fixes the scale. This proves the corollary.
+\section{Inner-Length Second-Order Rigidity and Separatrix Inversion}
+
+
+This is the companion to the outer model proof. The data here are the formal coefficients of the \textbf{negative maximal inscribed perimeter per step}, with no outer data. The conclusion is a partial answer to \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-8134}{PC-8134}.
+
+\textbf{Theorem 3.} Theorem 1 and both consequences in the outer proof hold for the inner model separately, for \textbf{every} nonround ellipse. Thus for smooth real \(v,p\) the conditions
+\begin{equation*}
+       DB(H)v=0,\qquad D^2B(H)[v,v]+DB(H)p=0                  
+ \tag{17}\end{equation*}
+force \(v\in\operatorname{span}\{\cos\theta,\sin\theta,H'\}\). Here \(B\) is the inner formal action. In every fixed finite-dimensional real-analytic family of smooth tables near an ellipse, agreement with that ellipse of a sufficiently long finite prefix forces congruence. The prefix and neighborhood can depend on the family.
+
+We give a self-contained inversion of the linearized orbit conditions for all eccentricities. It uses resonances tending to the diameter as well as grazing resonances. In particular no basis theorem for the eccentricity-dependent Fourier system is assumed. Section 2 of the outer proof supplies the formal construction, its Lemma 2 handles positive double poles, and Section 7 gives the family conclusions.
+
+\href{https://arxiv.org/pdf/2610.24848}{Huang, Theorem 1.4} already classifies constant linear orbit sums at all rational rotations in any open interval, including all eccentricities. It can replace Sections 5--8 after (22), with (23) excluding changes of axes. We include a different proof using only sequences at the endpoints. The new inverse question addressed here is how to recover orbit constraints from the \textbf{formal action alone}. Huang starts with those linear constraints or assumes the actual persistence of rational caustics.
+
+\subsection*{1. Dual generating function}
+
+Use the angles \(y,z\) of the right normals to consecutive oriented edges, in counterclockwise order. Write \(n(y)=(\cos y,\sin y)\), \(t(y)=n'(y)\), \(m=(y+z)/2\), \(\delta=(z-y)/2\). The action is
+\[
+       L_h(y,z)=-2h(m)\sin\delta,\qquad 0<z-y<2\pi .
+\]
+For one turn its minimum gives the negative maximal inscribed perimeter. Indeed a maximizing convex polygon has cyclic edge directions \(t(y_i)\). Its perimeter is the sum of the projections of its edges onto these directions. Grouping by vertices uses the vectors \(t(y)-t(z)=2\sin\delta\,n(m)\), so the maximum is bounded above by the maximum of \(-\sum L_h\). Conversely, take support points at the successive midpoints of the normal angles. They occur in cyclic order, and their polygonal perimeter dominates its projections onto the chosen directions. This proves the equality. One may work with suprema since strictly convex positive curvature excludes a repeated vertex at the one-turn maximum.
+
+Here \(-L_{12}= (h+h'')(m)\sin\delta/2>0\). Adding \(\int_y^z h\) leaves the cubic term \((h+h'')(m)(z-y)^3/24\). Section 2 of the outer proof therefore applies with this cubic constant, with negative perimeter term, and with the larger admissible interval. We use \(s=2u\) for the step, and \(B\) for the corresponding formal stationary value. Only one-turn perimeters are needed to identify its coefficients.
+
+\subsection*{2. Uniform coordinates on the confocal family}
+
+Keep \(a>b>0\), \(H\) and \(e=\sqrt{1-b^2/a^2}\) from the outer proof. Parametrize the impacts by
+\[
+  R(\varphi)=(a\sin\varphi,-b\cos\varphi),\quad
+  \ell(\varphi)=\sqrt{a^2\cos^2\varphi+b^2\sin^2\varphi},
+\quad n(m)=(b\sin\varphi,-a\cos\varphi)/\ell(\varphi).
+\]
+Then \(H(m)=ab/\ell\), \(dm/d\varphi=ab/\ell^2\). For \(0<\lambda<b^2\) set
+\[
+     \sin\delta=\sqrt\lambda H(m)/(ab),\quad 0<\delta<\pi/2,
+  \qquad y=m-\delta,\quad z=m+\delta .
+\]
+Both angles increase with \(m\) because
+\(\lambda(H^2+(H')^2)\le\lambda a^2<a^2b^2\).
+At the ellipse
+\[
+ L_1=H(m)\cos\delta-H'(m)\sin\delta
+       =\sqrt{H(y)^2-\lambda},\qquad
+ -L_2=\sqrt{H(z)^2-\lambda}.
+\]
+Indeed the first two expressions for \(L_1\) are the projection of \(R\) on \(n(y)\) and the positive square root of its square. The difference between \(H(y)^2\) and that square is \((ab\sin\delta/H(m))^2\) by the two-dimensional determinant identity. The signs follow by continuity. This also verifies stationarity along these orbits.
+
+The change of variables is explicit. Put
+\[
+  k=\frac{ae}{\sqrt{a^2-\lambda}},\quad
+  F(\varphi,k)=\int_0^\varphi(1-k^2\sin^2 t)^{-1/2}\,dt,
+  \qquad K=K(k)=F(\pi/2,k).
+\]
+Then
+\[
+ \frac{dy}{\sqrt{H(y)^2-\lambda}}
+ =\frac{dz}{\sqrt{H(z)^2-\lambda}}
+ =\frac{dm}{H(m)\cos\delta}
+ =\frac{dF(\varphi,k)}{\sqrt{a^2-\lambda}} .
+\]
+Use the normalized integral of the leftmost density as coordinate \(x\) of period \(2\pi\), vanishing at \(y=-\pi/2\). Its inverse is denoted by \(y(x,s)\). In this coordinate each step is a translation by
+\begin{equation*}
+ s=\frac{\pi}{K}F(\arcsin(\sqrt\lambda/b),k),\qquad
+ x+s/2=\frac{\pi}{2K}F(\varphi,k).                            
+ \tag{18}\end{equation*}
+To compute the step integrate at \(m=-\pi/2\), where \(\sin\delta=\sqrt\lambda/a\). On the upper half interval use
+\(\tan t=\sqrt{(a^2-\lambda)/(b^2-\lambda)}\tan(y+\pi/2)\).
+The integral becomes \(dF(t,k)/\sqrt{a^2-\lambda}\), with upper endpoint \(\arcsin(\sqrt\lambda/b)\). Symmetry at this impact gives the phase of the second formula.
+
+The derivative of \(s\) in \(\lambda\) is strictly positive inside the interval. At fixed \(y\) the derivative of \(z\) is positive from the equation for \(L_1\) and \(L_{12}<0\). Differentiate the conjugacy \(X_\lambda(z)-X_\lambda(y)=s\) for the normalized coordinate \(X_\lambda\), then average in \(x=X_\lambda(y)\). The explicit parameter derivatives cancel by translation, leaving the positive mean of \(X'_\lambda(z)\partial_\lambda z\). The step is analytic in \(\sqrt\lambda\) at zero with positive derivative. It tends to \(\pi\) at \(b^2\) by (24) below. Thus \(y(x,s)\) depends real analytically on \(x,s\) for \(0\le s<\pi\), evenly in \(s\) near zero. The coordinate at zero is the one in the formal construction up to its additive origin.
+
+\subsection*{3. A variable weight in the second variation}
+
+All quantities in this section refer to the ellipse. Use a subscript \(+\) for the shift \(x\mapsto x+s\), and \(-\) for its inverse. Define
+\[
+ \Delta f=f_+-f,\quad \Delta^* f=f_--f,\qquad
+ b_0=\frac{y_s}{y_x},\quad W=-L_{12}(y,y_+)y_x y_{x,+}>0.
+\]
+The Hessian of the action in lifts \(y(x+f(x),s)\) is \(\langle W(\Delta f)^2\rangle\). Indeed its off-diagonal coefficients follow by differentiation, and the diagonal terms follow by differentiating stationarity in \(x\). Differentiating stationarity in \(s\), including the shifts, gives
+\begin{equation*}
+          W(1+\Delta b_0)=c(s),\qquad
+          c(s)=\langle 1/W\rangle^{-1}.                        
+ \tag{19}\end{equation*}
+In detail, the derivative of the Euler equation multiplied by \(y_x\) is \(W_-(1+(\Delta b_0)_-)-W(1+\Delta b_0)\). Shift invariance forces constancy for irrational steps, and continuity extends it to all steps. Averaging after division by \(W\) gives the second formula. Here \(c\) has a simple zero at zero.
+
+Write \(P=L_v\) and
+\[
+ V(x,s)=P(y,y_+),\quad J=P_2(y,y_+) y_{x,+},\quad
+ U=V_x+\Delta^*J,\qquad V_s=b_0 V_x+(1+\Delta b_0)J .
+\]
+The mixed variation is \(\langle Uf\rangle\). Define the mean-zero formal solution of \(\Delta^*A=V_x\) by
+\[
+             A_n=-\tfrac n2(\cot(ns/2)+i)V_n,qquad n\ne0 .
+\]
+Here and below subscripts \(n\) are Fourier coefficients in \(x\). We use the same conjugate convention for complex variables as in the outer proof. Differentiating the stationary value and using linearity in \(h\) gives
+\begin{equation*}
+\begin{aligned}
+  -cD^2B(H)[v,v]
+  &=c\langle U(\Delta^*W\Delta)^{-1}U\rangle\\
+  &=\langle(1+\Delta b_0)(A+J)^2\rangle-\langle V_s\rangle^2\\
+  &=-\tfrac12\partial_s\sum_{n\ne0}n\cot(ns/2)|V_n|^2
+    +c\left\langle\frac{P_1P_2}{L_{12}}\right\rangle
+    -\langle V_s\rangle^2 .                                  
+\end{aligned}
+ \tag{20}\end{equation*}
+For the second line solve \(W\Delta f=A+J-\alpha\) with the mean of \(\Delta f\) set to zero. Equation (19) gives \(\alpha=\langle(1+\Delta b_0)(A+J)\rangle=\langle V_s\rangle\). For the last line use
+\[
+  \langle\Delta b_0 A^2\rangle=\langle b_0(2A V_x+V_x^2)\rangle,
+\quad
+  \langle A^2+2A V_s\rangle
+  =-\tfrac12\partial_s\sum_{n\ne0} n\cot(ns/2)|V_n|^2
+       -\langle V_x V_s\rangle .
+\]
+The remaining local expression is
+\((1+\Delta b_0)(J^2-V_x J)=c P_1P_2/L_{12}\).
+All calculations hold coefficientwise. In particular (20) assumes no real inverse at rational steps.
+
+\subsection*{4. Analyticity and all rational rotations}
+
+In the impact parameter write
+\[
+ f(\varphi)=v(m(\varphi))/\ell(\varphi),\qquad
+ \xi_k(\varphi)=\frac{\pi}{2K} F(\varphi,k) .
+\]
+Then (18) gives
+\begin{equation*}
+ e^{-ins/2}V_n=-2\sqrt\lambda\,
+       \frac1{2\pi}\int_0^{2\pi}
+               f(\varphi)e^{-in\xi_k(\varphi)}\,d\xi_k(\varphi).     
+ \tag{21}\end{equation*}
+In particular \(DB(H)v=V_0\) extends analytically on \(0\le s<\pi\), even for smooth \(v\). The local terms in (20) are real analytic there too. Indeed \(P_1,P_2\) involve only \(v,v'\) at \(m\), independent of \(s\) when integrated in \(\varphi\), and \(c/L_{12}\) has a removable singularity at zero. The signed analytic root \(\sqrt\lambda\) is used near zero. By (17), the derivative sum in (20) has a convergent Taylor series with real analytic continuation throughout the same interval.
+
+Apply Lemma 2 of the outer proof with \(s=2u\), \(D_n=e^{-inu}V_n/2\), \(R_n=0\). The phase cancels from the squared modulus. To check the estimates put \(t=\xi_e(\varphi)\), and use \(w(t)=f(\xi_e^{-1}(t))\). On a fixed narrow complex strip
+\[
+              \xi_{k(u)}(\varphi)=t+\eta(t,u),\qquad
+              \eta=O(u^2),\quad \eta_t=O(u^2).
+\]
+Consequently \((1+\eta_t)e^{-in\eta}\) has Fourier coefficients bounded by \(C e^{C|n||u|^2}e^{-\sigma|j|}\) at frequency \(j\). This proves (12) by convolution. At \(u=\pi/|n|\), the corresponding multiplier differs from 1 by \(O(1/|n|)\) uniformly on the strip. Thus the high rows taking \(w\) to \(D_n(\pi/|n|)/(\pi/|n|)\) differ from a nonzero scalar multiple of the identity by entries bounded by \(C|n|^{-1}e^{-\sigma|n-j|}\). Complete the low rows with that scalar multiple of the identity. The same Neumann series as in the outer proof gives (13).
+
+The lemma proves real analyticity of \(w\), hence of \(f\) and \(v\). It also gives the holomorphic identity near zero. On every compact step subinterval inside \((0,\pi)\), the coefficients \(V_n\) and their first step derivatives now decay exponentially on a narrow complex neighborhood by (18) and analyticity of \(f\). Continue (20) just above the real interval as in Section 5 of the outer proof. At any real \(u=t\) multiply its derivative sum by \((\Im u)^2\) and approach vertically. The differentiated cotangent terms give minus the sum of \(|D_n(t)|^2\) over all resonant indices. The other terms tend to zero. Dominated convergence follows from the exponential bounds and \(|\sin(nu)|\ge \sinh(|n\Im u|)\). Therefore
+\begin{equation*}
+ \int_0^{2\pi} f(\varphi)e^{-in\xi_k(\varphi)}\,d\xi_k(\varphi)=0
+ \quad\text{if}\quad s=2\pi p/n,\quad 0<p<n/2.                
+ \tag{22}\end{equation*}
+Coprimality is unnecessary. Also
+\begin{equation*}
+           \int_0^{2\pi}f(\varphi)(1-k^2\sin^2\varphi)^{-1/2}
+             \,d\varphi=0\qquad(e<k<1) ,                       
+ \tag{23}\end{equation*}
+by the first condition of (17) and analytic continuation of (21).
+
+\subsection*{5. Resonances near half a turn give complex moment identities}
+
+Split \(f\) into the four parity components under the commuting reflections \(\varphi\mapsto-\varphi\) and \(\varphi\mapsto\pi-\varphi\) of the circle. Conditions (22) and (23) persist in each component, since \(\xi_k\) commutes with these reflections and the conjugate Fourier conditions also hold. Work in one component, with signs \(\sigma,\varepsilon\) respectively. Put \(\tau=\sigma\varepsilon\), so \(f(\varphi+\pi)=\tau f(\varphi)\). The component with both signs positive vanishes. Indeed expansion of (23) at \(k=0\) gives zero integral against every polynomial in \(\sin^2\varphi\), hence against every cosine of even frequency.
+
+Set \(r=\operatorname{arctanh}e\), \(d=1-k^2\), and
+\begin{equation*}
+ r_d=K-F(\arcsin(\sqrt\lambda/b),k)
+    =F(\arcsin(e/k),k)
+    =\int_0^r(1-d\cosh^2 t)^{-1/2}\,dt .                      
+ \tag{24}\end{equation*}
+The middle equality follows from \(\operatorname{sn}(K-v)=\operatorname{cn}v/\operatorname{dn}v\), or by changing variables in the complementary integral. The last uses \(k\sin\varphi=\tanh t\). Thus \(r_0=r>0\), \(r_d\) is analytic near zero, and \(s=\pi(1-r_d/K)\to\pi\) as \(d\downarrow0\).
+
+Let \(\Phi(x)\in(-\pi/2,\pi/2)\) have sine \(\tanh x\) and cosine \(\operatorname{sech}x\) for real \(x\). Write
+\[
+ G(z)=f(\Phi(z)),\quad
+ X_d(z)=\int_0^z(1+d\sinh^2 t)^{-1/2}\,dt,\qquad
+ T_d(z)=r X_d(z)/r_d .
+\]
+On the real axis \(X_d(z)=F(\Phi(z),k)\), with range \((-K,K)\) for real \(d>0\). On any fixed bounded rectangle including zero, \(X_d,T_d\) are holomorphic for sufficiently small complex \(d\), with branches chosen at zero. They approach the identity in the analytic norm on that rectangle, and are injective there by closeness of their derivatives to 1.
+
+On a neighborhood of the real axis and in the two half planes \(|\Re z|>A_0\) for sufficiently large \(A_0\), the function \(G\) is holomorphic and bounded. For the latter assertion use the local inverse of cosine at \(\pm\pi/2\) and the uniform smallness of \(\operatorname{sech}z\) there. On the tails
+\[
+                 G(z+i\pi)=\varepsilon G(z),\qquad
+                 G(-z)=\sigma G(z).
+\]
+Define the germ near \(\Im z=\pi\) by the first identity, using the known germ near the real axis. This agrees at both ends. No extension through the middle of this strip is assumed.
+
+For any sufficiently large fixed \(A\) put \(R_A=[-A,A]+i[0,\pi]\). We claim that for all sufficiently small complex \(d\),
+\begin{equation*}
+ \oint_{\partial R_A}
+       G(z)e^{-i\pi h T_d(z)/(2r)}T'_d(z)\,dz=0
+       \quad(h\in\mathbb Z,\ (-1)^h=\tau).                  
+ \tag{25}\end{equation*}
+The prime denotes differentiation in \(z\).
+
+First take a fixed positive such \(h\). For all large integers \(n\) of its parity take \(p=(n-h)/2\). At the corresponding parameter in (22),
+\[
+         r_d/K=h/n,\qquad
+         \omega=\pi h/(2r_d)=\pi n/(2K).
+\]
+These \(d\) tend to zero. Write \(g_d(x)=f(\operatorname{am}(x,k))\) on the real line. Since \(g_d(x+2K)=\tau g_d(x)\), the product \(g_d(x)e^{-i\omega x}\) is \(2K\)-periodic. Equation (22) becomes its zero integral over \([-K,K]\).
+
+Put \(A'=X_d(A)\), \(J_d=\int_0^\pi(1-d\sin^2 t)^{-1/2}\,dt\), so \(X_d(z+i\pi)=X_d(z)+iJ_d\) on the fixed rectangle wherever both sides are defined. On the two tail rectangles
+\[
+         [A',K]+i[0,J_d],\qquad [-K,-A']+i[0,J_d]
+\]
+the function \(g_d\) is holomorphic and satisfies
+\(g_d(x+iJ_d)=\varepsilon g_d(x)\) on the two bottom edges. Here are details giving uniformity as \(K\) diverges. At every real point of the tails the Jacobi triple \((\operatorname{sn},\operatorname{cn},\operatorname{dn})\) is uniformly close to \((\pm1,0,0)\) by taking \(A\) large and \(d>0\) small. Indeed \(|\operatorname{cn}|\le\operatorname{sech} A\) and \(\operatorname{dn}^2=d+k^2\operatorname{cn}^2\). The triple obeys
+\[
+        (S,C,D)'=(CD,-SD,-k^2 SC).
+\]
+The two limiting triples are equilibria. Continuous dependence for this polynomial system along any vertical segment of bounded length keeps the solutions close to them, uniformly on segments of length at most \(4\) for sufficiently small \(d\), since \(J_d\to\pi\). This permits holomorphic composition with \(f\) in the same two angular neighborhoods as above. The stated imaginary shift identity holds near \(\pm A'\) by \(g_d(X_d(z))=G(z)\) and the two shift identities in \(z\), then along both tails by analytic continuation. For this step, the vertical images of \(z=\pm A+i t\) stay in the same holomorphic neighborhoods, by closeness of \(X_d\) to the identity on the fixed rectangle. One may enlarge the tails slightly at their inner ends for that purpose.
+
+Integrate \(g_d(x)e^{-i\omega x}\) around both tail rectangles. The outer vertical edges cancel by real periodicity, continued along them. At the inner ends the vertical edges can be deformed to the images under \(X_d\) of the vertical sides of \(R_A\), with endpoints unchanged. Adding the central bottom and top integrals gives
+\[
+ \oint_{\partial R_A} G(z)e^{-i\omega X_d(z)}X'_d(z)\,dz
+       =(1-\varepsilon e^{\omega J_d})
+                     \int_{-K}^K g_d(x)e^{-i\omega x}\,dx=0 .
+\]
+Multiplying by \(r/r_d\) proves (25) on the sequence in question. Its left side is holomorphic in \(d\) at zero on a domain independent of \(h\), so (25) holds there. Negative \(h\) follow by using the conjugate real-frequency equations before continuation. For \(h=0\) when \(\tau=1\), use (23) in the same contour calculation.
+
+\subsection*{6. From vanishing contour moments to analytic continuation}
+
+Write \(P_0=2r\), and choose \(L>A_0+4P_0+10\). Fix a large integer \(M\) with \(MP_0>2L+10\). All constructions use bounded rectangles, so we may first take \(A\) in (25) larger than \(L+(M+3)P_0+10\), and then make the allowed disk of \(d\) smaller. We show that
+\begin{equation*}
+ S_d(w)=\sum_{j=-M}^M\tau^j G(T_d^{-1}(w+jP_0))                
+ \tag{26}\end{equation*}
+initially defined near the real interval \((-L,L)\), has a jointly holomorphic extension in \(w,d\) throughout
+\[
+             |\Re w|<L,\qquad 0\le\Im w\le\pi
+\]
+and a small neighborhood of each interior horizontal segment. This assertion is about the sum. Its individual terms have not yet been continued.
+
+Here is a contour proof. In the variable \(v=T_d(z)\) put \(g(v)=G(T_d^{-1}(v))\) on the transformed collar. For a short base rectangle with real interval \((a_0,a_0+P_0)\) meeting \((-L,L)\), integrate around the larger rectangle
+\[
+  D=[a_0-MP_0,a_0+(M+1)P_0]+i[-\epsilon,\pi+\epsilon]
+\]
+for sufficiently small \(\epsilon>0\). The bottom and top lie in the known horizontal collars and the sides in the known tails. By contour deformation (25) remains valid there for \(g(v)\,dv\) in place of \(G(z)T'_d(z)\,dz\) and phase variable \(v\). Let \(\alpha=0\) for \(\tau=1\) and \(\alpha=\pi/P_0\) otherwise. Use the kernel
+\[
+      K(v,w)=\frac{2\pi i}{P_0}
+          \frac{e^{i\alpha(v-w)}}{e^{2\pi i(v-w)/P_0}-1}.
+\]
+Its poles in \(v\) are \(v=w+jP_0\) with residues \(\tau^j\). For \(\Im w<-\epsilon\), the integral
+\((2\pi i)^{-1}\oint_{\partial D}g(v)K(v,w)\,dv\) vanishes by the geometric series and (25). For \(a_0<\Re w<a_0+P_0\) and \(-\epsilon<\Im w<\pi+\epsilon\) this integral is holomorphic. Just above the lower edge it equals (26) by the residue theorem, moving that edge up within the collar past all the poles at this height. It gives the desired extension. On overlapping base rectangles these extensions agree by the identity theorem. All collars may be taken uniform over the bounded range of base intervals, and dependence on \(d\) is holomorphic throughout.
+
+For \(d=0\), use the infinitesimal change of variables
+\[
+ A_1(w)=-\left.\partial_d T_d(w)\right|_{d=0}
+       =\frac18\left(\sinh 2w+\frac{\sinh 2r}{r}w\right).
+\]
+Differentiating an individual term \(G(T_d^{-1}(w))\) exactly \(j\) times in \(d\) at zero gives \(A_1(w)^j G^{(j)}(w)\) plus a linear combination of lower derivatives with holomorphic coefficients. Put \(m=2M\). For \(0\le j\le m\) differentiate (26) \(j\) times in \(d\) at zero and \(m-j\) times in \(w\). The top derivatives of the \(m+1\) functions \(G(w+lP_0)\), \(-M\le l\le M\), have coefficient matrix
+\[
+                    (\tau^l A_1(w+lP_0)^j)_{j,l}.
+\]
+Its determinant is a Vandermonde determinant times a nonzero sign. It vanishes only at a finite set in the closed bounded working rectangle. Indeed each difference between two distinct translates is a nonconstant entire function. Away from those points the equations are a linear system of ordinary differential equations of order \(m\) with holomorphic coefficients and holomorphic forcing. Starting at the real axis the functions, in particular the central \(G(w)\), can therefore be analytically continued along every path in this rectangle avoiding the finite set. Possible branches have not been excluded. For points outside the working rectangle with \(|\Re w|\ge L\), we already have the tail formula.
+
+\subsection*{7. Eliminating all collisions except a pair}
+
+It is useful to distinguish a permanent coincidence from an equality of the first derivatives of two coordinates. If for two points \(z_1,z_2\) in the strip with \(z_2=z_1+2jr\), \(j\) a positive integer, we have
+\begin{equation*}
+        T_d(z_2)-T_d(z_1)=2jr\quad\text{for all small }d,      
+ \tag{27}\end{equation*}
+then \(j=1\) and
+\[
+                z_1=-r+i\pi/2,qquad z_2=r+i\pi/2.
+\]
+Indeed (27) means \(\int_{z_1}^{z_2}(1+d\sinh^2 t)^{-1/2}\,dt=2j r_d\). By (24), the right side is \(j\) times the same integral from \(-r+i\pi/2\) to \(r+i\pi/2\). Comparing coefficients gives equality of the integrals with every polynomial in \(\sinh^2 t\) in place of the integrand. In particular take \(\cosh(2nt)\) for \(n=1,2,\ldots\). Writing \(z_c=(z_1+z_2)/2\) yields
+\[
+        \cosh(2nz_c)\sinh(2njr)=j(-1)^n\sinh(2nr).
+\]
+If \(j>1\) this forces \(\cosh(2nz_c)\to0\), impossible by the double-angle identity. For \(j=1\) the first equation gives the stated pair in this strip. Conversely the pair satisfies (27) by (24).
+
+We now extend the single-valued lower germ of \(G\) upwards as far as \(\Im z=\pi/2\), and through that line except at the pair. Here are the continuation details. Suppose a first obstruction occurs at a height \(0<y_0\le\pi/2\). There are only finitely many possible points at this height by Section 6. Indeed until such a height the ordinary differential equations give local continuation at every nonsingular point by a short segment from below. The two known tails complete the horizontal strip. At a point \(z_0\) in the exceptional set other than the pair, choose sufficiently small complex \(d\) so that the shifted points
+\[
+     Z_j(z_0,d)=T_d^{-1}(T_d(z_0)+jP_0),\qquad 0<|j|\le M
+\]
+avoid the entire finite exceptional set. This is possible because equality to any fixed exceptional point identically in \(d\) would imply (27), interchanging the two points if necessary. Points far on the tails already admit continuation there.
+
+Near the real axis equation (26) reads
+\begin{equation*}
+    G(z)=S_d(T_d(z))-\sum_{0<|j|\le M}\tau^j G(Z_j(z,d)).      
+ \tag{28}\end{equation*}
+Continue it along a path from just above the real axis to \(z_0\), lying below height \(y_0\) except at the endpoint. One may keep the real part arbitrarily close to \(\Re z_0\) and avoid all finitely many preimages of the exceptional set under the shifts. For clarity, \(|\Re z_0|\le A_0\), so this narrow path is well inside the working rectangle. At \(d=0\) each shifted path stays in a narrow vertical band. For \(d\) sufficiently small every such band lies either in the working rectangle or entirely in a known tail, by the overlap of width \(L-A_0\). Extend the ordinary differential equations a little below the real axis using the collar if needed. Each shifted germ in (28) then admits continuation along its path and is holomorphic at the endpoint. The term \(S_d(T_d(z))\) is holomorphic there by Section 6. The right side thus extends the original lower germ through \(z_0\). No prior assertion of trivial monodromy for a shifted term is required.
+
+This argument removes every possible obstruction below the middle line. More explicitly the finitely many candidate heights can be taken in increasing order. At each one the extensions agree on overlapping disks by agreement just below it. Between these heights continuation of the central germ is single-valued by continuation from below in the strip without exceptional points, with the tail values fixed by agreement. At the middle line it gives the same conclusion except at
+\[
+                 z_+=r+i\pi/2,\qquad z_-=-r+i\pi/2 .
+\]
+
+\subsection*{8. Local pole orders and dimension}
+
+Use (26) differentiated once in \(w\), and once instead in \(d\) at zero. These identities initially hold near the real axis and hence throughout the open lower half of the strip. Near \(z_+\) all terms except indices \(0,-1\) are now holomorphic across the middle line. It follows that
+\[
+  G'(w)+\tau G'(w-2r),\qquad
+  A_1(w)G'(w)+\tau A_1(w-2r)G'(w-2r)
+\]
+extend holomorphically across \(z_+\). But
+\[
+          A_1(w)-A_1(w-2r)
+                 =\tfrac12\sinh(2r)\cosh^2(w-r)
+\]
+has exactly a double zero there. Thus \(G'\) extends meromorphically across the middle line with at most second-order poles at the pair. On a band around this line the identity
+\[
+                    G'(i\pi-w)=-\tau G'(w)
+\]
+holds by meromorphic continuation from the tails. Such a band exists by compactness of the middle segment and the known tails. The residues \(R_\pm\) of \(G'\) satisfy \(R_-=\tau R_+\) by reflection and \(R_++\tau R_-=0\) by the first holomorphic combination above. Both vanish.
+
+Consequently \(G\) itself extends meromorphically with at most simple poles at \(z_\pm\). The analogous reflection identity for \(G\) continues it through the upper half of the strip, agreeing with the prescribed top germ by agreement on the tails. Translation by \(i\pi\) with multiplier \(\varepsilon\) gives a meromorphic function on the plane. There is at most one complex dimension of possibilities in this parity component. Indeed the residue at one point determines the other by reflection. Zero residues would leave an entire function bounded on the tails and bounded on the remaining compact part of a period strip. Liouville's theorem makes it constant, which is excluded in each remaining parity component. The real solution space in a component has dimension at most one, since real-valued functions on the real axis that are real-linearly independent are also complex-linearly independent.
+
+Together the three remaining parity components therefore give at most three real dimensions. As in the outer proof the infinitesimal translations and rotation give three independent examples satisfying (17), and thus all the linear conditions used here. This proves Theorem 3. The same normalization and analytic curve selection in Section 7 of the outer proof give the claimed finite-prefix and path consequences.
+
+\subsection*{Scope}
+
+The inner proof used only the single formal series in (17). Neither a foliation of the comparison table nor equality of actions on a positive interval is assumed. The exact confocal dynamics belong solely to the reference ellipse. The conclusion imposes no symmetry on the comparison family. Like the outer theorem, it does not establish global recognition of an isolated smooth table from its formal coefficients.
+\section{Outer-Length Second-Order Rigidity at Arbitrary Eccentricity}
+
+
+This is a partial answer to \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-8134}{PC-8134}. It uses the outer-length model alone. The comparison table can have arbitrary positive eccentricity. No actual values of Mather's function away from zero are prescribed. The argument proves second-order rigidity, and hence local recognition by finitely many coefficients in every finite-dimensional analytic family. It does not yet show that an arbitrary single smooth table with all the same coefficients must be an ellipse.
+
+\subsection*{1. Statements}
+
+Use the support function \(h(\theta)\) of a smooth strictly convex table of positive curvature. Thus \(r=h+h''>0\) is its radius of curvature. Let \(B(h)\) denote the formal series at zero of the \textbf{positive} minimum circumscribed perimeter per step, as in \href{https://arxiv.org/pdf/2504.11915}{Baracco, Bernardi and Fierobe, §3}. We write the rotation number as \(u/\pi\), so that one step has angle \(2u\). Derivatives of \(B\) with respect to the shape are taken coefficientwise.
+
+\textbf{Theorem 1.} Let
+\[
+ H(\theta)=\sqrt{a^2\cos^2\theta+b^2\sin^2\theta},\qquad a>b>0 .
+\]
+For any real smooth periodic functions \(v,p\), suppose
+\begin{equation*}
+ DB(H)v=0,\qquad D^2B(H)[v,v]+DB(H)p=0.                   
+ \tag{1}\end{equation*}
+Then \(v\) is a linear combination of \(\cos\theta,\sin\theta,H'(\theta)\). Conversely every such \(v\) satisfies (1) for some \(p\).
+
+\textbf{Consequences.}
+
+\begin{enumerate}
+  \item In every smooth one-parameter family through the ellipse with all formal coefficients fixed, all Taylor coefficients of the deformation vanish after translation and rotation. In particular any real-analytic deformation in the parameter is isometric.
+  \item Fix \textbf{any} finite-dimensional real-analytic family of smooth support functions through \(H\). Locally in its parameters there is a finite integer \(N\) such that equality with \(H\) of the outer-length coefficients up to order \(N\) forces congruence. The same assertion holds for arbitrary finite sets of smooth functions added to \(H\) with sufficiently small real coefficients. No angular analyticity is needed for these functions.
+
+\end{enumerate}
+Real-analytic dependence here means analytic dependence in each finite \(C^m\) norm near the reference parameter. These assertions are proved in Section 7. For a disk the first and third terms already give global recognition by strict concavity, as in \href{https://arxiv.org/pdf/2504.11915}{Baracco, Bernardi and Fierobe, Theorem 6}.
+
+The \href{https://github.com/fykuang02/PC-8134/blob/v1/README.md}{previous B-level result} gives one-sided harmonic restrictions in either model near a circle. It gives rigidity with both models together there. The new point here is to recover the linear constraints from \textbf{all rational resonances} using only the second shape variation of the \textbf{formal} series of one model. The argument imposes no extra harmonic restriction on the unknown.
+
+\subsection*{2. A stationary-action formula for the coefficients}
+
+Let \(\langle\cdot\rangle\) denote normalized integration over a period of length \(2\pi\). The generating function in normal angles of supporting lines is, up to a coboundary,
+\[
+ L_h(y,z)=(h(y)+h(z))\tan((z-y)/2),\qquad 0<z-y<\pi.
+\]
+Indeed the sum of the two tangent distances is this expression plus \(h'(z)-h'(y)\). This follows by projecting the intersection onto the two unit tangents and subtracting the tangential coordinates of the contact points. The extra derivatives telescope. Direct differentiation and integration by parts give
+\begin{equation*}
+ -L_{12}(y,z)=\frac{1}{2\cos^3((z-y)/2)}
+     \int_y^z r(t)\cos(t-(y+z)/2)\,dt>0 .                  
+ \tag{2}\end{equation*}
+Subtracting \(\int_y^z h\) from \(L_h\) leaves a function with expansion \(r((y+z)/2)(z-y)^3/12+O((z-y)^5)\). The integral has constant mean \((2u)\langle h\rangle\) on pairs \((y(x),y(x+2u))\) for any increasing lift of a circle diffeomorphism of degree one.
+
+We use a formal smooth lift \(y=y(x,u)\), even in \(u\), stationary for
+\begin{equation*}
+  \mathcal A_h(y,u)=\langle L_h(y(x),y(x+2u))\rangle .
+ \tag{3}\end{equation*}
+Its leading coordinate \(y_0(x)\) is the inverse of
+\[
+ X_0(\theta)=\langle r^{1/3}\rangle^{-1}
+                 \int_0^\theta r(t)^{1/3}\,dt .
+\]
+Indeed, put \(y=y_0(x+f(x,u))\) with \(f\) of zero mean. The action minus the perimeter term, divided by \((2u)^3\), is even in \(u\). Its leading term is
+\[
+      \frac{\langle r^{1/3}\rangle^3}{12}\langle(1+f')^3\rangle .
+\]
+The stationary equation on mean-zero functions at \(u=f=0\) has linearization a positive constant times \(-\partial_x^2\). It therefore determines the smooth mean-zero coefficients of \(f=O(u^2)\) successively. The unprojected equation follows because shifting \(x\) leaves (3) unchanged and the derivative of \(x+f\) has mean one. The full Euler equation is
+\begin{equation*}
+   L_1(y(x),y(x+2u))+L_2(y(x-2u),y(x))=0.                   
+ \tag{4}\end{equation*}
+All these identities hold as formal series. There is no convergence assumption on \(f\).
+
+For clarity, (3) at this formal solution gives exactly \(B(h)\). Truncate to any desired order so that (4) has uniform error \(O(u^M)\), with \(M\) arbitrarily large. Use \(T(y(x))=y(x+2u)\) for the resulting real diffeomorphism for small positive \(u\). Choose a primitive \(P\) on the line of \(-L_1(t,Tt)\), with periodic derivative. By (4), \(P'(t)= L_2(T^{-1}t,t)+O(u^M)\). At fixed \(y\), the derivative in \(z\) of
+\[
+    L_h(y,z)-P(z)+P(y)
+\]
+is \(L_2(y,z)-L_2(T^{-1}z,z)+O(u^M)\). The difference is negative for \(z<Ty\) and positive for \(z>Ty\), by (2). Consequently this expression is minimized at \(z=Ty\) up to \(O(u^M)\), uniformly over admissible \(z\). Its value on \((y,Ty)\) is constant up to that error by the derivative along the graph. The sum of the primitive increments for a one-turn polygon is fixed. At \(u=\pi/q\) one orbit of \(T\) is an admissible competitor with \(q\) steps and one turn. The minimum mean action therefore agrees with (3) up to \(O(u^M)\). Since equality to every order on this sequence identifies the formal coefficients, the formula follows.
+
+For each order all operations depend smoothly on \(h\) in a sufficiently high finite norm. Coefficients are real analytic in any family as specified in Section 1. To see this without assuming analytic dependence of the inverse coordinate in a function space, express every coefficient at \(x=X_0(\theta)\). Differentiation in \(x\) is multiplication by \(\langle r^{1/3}\rangle r^{-1/3}\) followed by differentiation in \(\theta\). Means use the weight \(X_0'\), and mean-zero primitives use this same weight followed by subtraction of a mean. Taylor substitution at each fixed order uses only finitely many derivatives, products, integrations and positive powers or inverse powers of positive functions. This also justifies coefficientwise variation in (3) and (4).
+
+\subsection*{3. The ellipse and its first variation}
+
+Let \(e=\sqrt{1-b^2/a^2}\), use Jacobi functions of modulus \(e\), and write
+\[
+ K=K(e),\quad \kappa=2K/\pi,\quad
+ \Theta(x)=\operatorname{am}(\kappa x,e),\quad
+ d(x)=\operatorname{dn}(\kappa x,e),\quad
+ g(u)=\frac{\operatorname{sn}(\kappa u,e)}{\operatorname{cn}(\kappa u,e)} .
+\]
+Thus \(H(\Theta(x))=a d(x)\), \(\Theta'=\kappa d\). The radius of the ellipse is \(a^2b^2/H^3\), so \(\Theta\) is the leading lift in Section 2. The \href{https://dlmf.nist.gov/22.8}{Jacobi addition formulas} give
+\begin{equation*}
+ \tan\frac{\Theta(x+u)-\Theta(x-u)}2=g(u)d(x).              
+ \tag{5}\end{equation*}
+Indeed use the difference of the sines divided by the sum of the cosines. The removable zeros follow by continuity. For \(0<u<\pi/2\) the angles are ordered with increment smaller than \(\pi\).
+
+In fact \(y=\Theta\) is stationary for every such \(u\). One direct verification uses (2). Writing \(\widetilde L(x,z)=L_H(\Theta(x),\Theta(z))\), the formula for \(L_{12}\) equals, equivalently,
+\[
+ -\widetilde L_{12}=\frac12\Theta'(x)\Theta'(z)\sec^2\delta
+ \left[H'(\Theta(z))-H'(\Theta(x))
+        +(H(\Theta(x))+H(\Theta(z)))\tan\delta\right],
+\quad \delta=(\Theta(z)-\Theta(x))/2.
+\]
+Alternatively, one can verify stationarity directly from (5) as follows. Put \(X=\kappa x\), \(U=\kappa u\), \(s=\operatorname{sn}U\), \(c=\operatorname{cn}U\) and \(D=\operatorname{dn}U\). The addition formula for \(\operatorname{dn}\) gives
+\[
+  \widetilde L(x-u,x+u)
+      = 2a\frac{sD}{c}
+           \frac{\operatorname{dn}^2 X}{1-e^2s^2\operatorname{sn}^2 X}.
+\]
+Using \(\operatorname{dn}^2 X=1-e^2\operatorname{sn}^2X\) and the addition formula for the Jacobi zeta function \(Z\), this expression is a function of \(u\) alone plus \(a[Z(X+U)-Z(X-U)]\). In detail,
+\[
+ Z(X+U)-Z(X-U)=2Z(U)-
+       \frac{2 e^2 s c D\operatorname{sn}^2 X}{1-e^2s^2\operatorname{sn}^2 X}.
+\]
+The formula for \(Z\) follows by differentiating its addition identity with \(Z'=\operatorname{dn}^2-E(e)/K(e)\), or directly by the Jacobi addition formulas and evaluation at \(X=0\). Hence \(\widetilde L\) is a function of \(z-x\) plus a coboundary. This proves (4), and
+\[
+ c_0(u)=-\widetilde L_{12}(x,x+2u)
+\]
+is independent of \(x\), positive for \(0<u<\pi/2\) and analytic with a simple zero at zero by (2).
+
+Write \(w=v\circ\Theta\), and use Fourier coefficients \(f_k=\langle f e^{-ikx}\rangle\). For the variation \(v\), the midpoint form of the perturbation is
+\[
+ M(x,u)=g(u)d(x)[w(x-u)+w(x+u)] .
+\]
+Stationarity gives
+\begin{equation*}
+ DB(H)v=\langle M\rangle=2g(u)\sum_{j\in\mathbb Z}d_j w_{-j}\cos(ju).     
+ \tag{6}\end{equation*}
+The \href{https://dlmf.nist.gov/22.11}{Fourier series of dn} has \(d_j=0\) at odd frequencies and
+\begin{equation*}
+ d_{2j}=\frac{\pi}{K}\frac{Q^{|j|}}{1+Q^{2|j|}},\qquad
+ Q=\exp(-\pi K(\sqrt{1-e^2})/K)\in(0,1).
+ \tag{7}\end{equation*}
+Thus (6) is real analytic on \((-\pi/2,\pi/2)\) even for smooth \(v\). If the first condition of (1) holds, analyticity of the cosine series on a strip yields
+\begin{equation*}
+               w_0=0,\qquad \Re w_{2j}=0 \quad (j\ne0).        
+ \tag{8}\end{equation*}
+
+\subsection*{4. The second variation and double poles}
+
+Use lifts of the form \(y(x)=\Theta(x+f(x))\) with \(\langle f\rangle=0\). At the ellipse \(f=0\) for every step. Section 3 shows that the Hessian in \(f\) is
+\[
+        c_0(u)\langle(\Delta f)^2\rangle,\qquad
+        \Delta f(x)=f(x+2u)-f(x).
+\]
+The mixed variation is \(\langle Ff\rangle\), where
+\[
+ F(x)=\tfrac12[(\partial_x-\partial_u)M(x+u,u)
+                     +(\partial_x+\partial_u)M(x-u,u)].
+\]
+Here the partial derivatives act on the arguments of \(M\) before evaluation. In particular \(F_0=0\) and
+\[
+ F_k=i(k\cos(ku) M_k-\sin(ku)M'_k).
+\]
+Define
+\[
+ D_k=g(u)\sum_l d_l w_{k-l}\cos(lu),\qquad
+ E_k=g(u)\sum_l d_l w_{k-l}\sin(lu).
+\]
+Then \(M_k=2(\cos(ku)D_k+\sin(ku)E_k)\), so
+\[
+ F_k=2i[kD_k-\sin(ku)(\cos(ku)D'_k+\sin(ku)E'_k)] .
+\]
+
+Since the action is linear in the support function, differentiating stationarity once gives
+\begin{equation*}
+ \mathcal Q=-c_0D^2B(H)[v,v]
+  =\sum_{k\ne0}\frac{|F_k|^2}{4\sin^2(ku)}
+  =\sum_{k\ne0}
+    \left|\frac{kD_k}{\sin(ku)}-\cos(ku)D'_k-\sin(ku)E'_k\right|^2 .
+ \tag{9}\end{equation*}
+Indeed the variation of the stationary point is
+\(-(c_0\Delta^*\Delta)^{-1}F\) on mean-zero functions. The inverse exists as a formal Laurent series since the leading operator is a positive multiple of \(-u^3\partial_x^2\). Equation (9) is initially coefficientwise. All coefficients converge absolutely by smoothness, since any fixed-order operation costs at most polynomial growth in the frequencies. In complex formulas the notation \(|A|^2\) means \(A(u)\overline{A(\bar u)}\), with real parts polarized in the same way.
+
+There is an exact decomposition
+\begin{equation*}
+ \mathcal Q=-\partial_u\sum_{k\ne0} k\cot(ku)|D_k|^2+\sum_{k\ne0}R_k,
+\qquad
+ R_k=-2k\Re(\overline{D_k} E'_k)
+             +|\cos(ku)D'_k+\sin(ku)E'_k|^2.                 
+ \tag{10}\end{equation*}
+The derivative accounts for the entire singular part. Each pole at a nonzero real \(t=\pi j/k\) has principal part \(|D_k(t)|^2/(u-t)^2\). In particular there is no simple pole and all leading coefficients have the same sign. By (1) and (6), the formal series (9) is the series of \(c_0 DB(H)p\), a real analytic function on \((-\pi/2,\pi/2)\).
+
+\subsection*{5. Recovering the resonances from a formal series}
+
+The difficulty is that the poles in (10) accumulate at zero. We give the estimates in a form that also applies to the inner model.
+
+\textbf{Lemma 2.} Let \(w=(w_k)_{k\in\mathbb Z}\) be rapidly decreasing. Suppose
+\begin{equation*}
+ S=-\partial_u\sum_{k\ne0} k\cot(ku)|D_k(u)|^2+\sum_{k\ne0}R_k(u)
+ \tag{11}\end{equation*}
+is a formal series, with holomorphic factors satisfying for some \(r,\sigma,C>0\), on \(|u|\le 3r\),
+\begin{equation*}
+ |D_k(u)|\le C |u| e^{C|ku|} B_k,\quad
+ |R_k(u)|\le C(1+|ku|) e^{C|ku|}B_k^2,\quad
+ B_k=\sum_m e^{-\sigma|k-m|}|w_m| .
+ \tag{12}\end{equation*}
+Use the usual complex modulus in estimates. For sufficiently large \(|k|\) put \(a_k=\pi/|k|\) and \(z_k=D_k(a_k)/a_k\). Suppose that the remaining finitely many \(z_k\) are defined by bounded linear functionals of \(w\) and that
+\begin{equation*}
+        B_k\le C\sum_m e^{-\delta|k-m|}|z_m|                 
+ \tag{13}\end{equation*}
+for some \(\delta>0\). If \(S\) is convergent at zero, then \(z\) has finite support, \(w\) decays exponentially, and \(D_k(t)=0\) at \textbf{all} resonances \(t=\pi j/k\) in some fixed punctured interval around zero. The series of functions (11) then represents its Taylor series in a neighborhood of zero.
+
+\emph{Proof.} In the following bounds constants independent of \(k,N\) may increase. For \(N\) sufficiently large put \(\rho=\min(r,N/|k|)\). One can choose \(r_{k,N}\in[\rho,2\rho]\) so that \(|\cot(ku)|\) is uniformly bounded on the circle \(|u|=r_{k,N}\). Indeed \(|k|\rho\ge\min(r,1)\). Choose \(|k|r_{k,N}\) at a fixed positive distance from \(\pi\mathbb Z\), possible in every such interval. When the imaginary part of \(ku\) is sufficiently small its real part is close to one of the two real intersections. Otherwise the hyperbolic sine bounds the denominator away from zero relative to the numerator.
+
+Apply the residue theorem on this circle to the coefficient of degree \(2N+1\) of \(k\cot(ku)|D_k|^2\). The singularity at zero is removable. Multiply by \(-(2N+1)\), and use (12) for the boundary integral and the coefficients of \(R_k\). This gives
+\[
+ [u^{2N}]S=(2N+1)\sum_{k\ne0}
+      \sum_{0<|t|<r_{k,N},\ t\in (\pi/k)\mathbb Z}
+          \frac{|D_k(t)|^2}{t^{2N+2}} + \mathcal E_N,
+\]
+\begin{equation*}
+ |\mathcal E_N|\le C^{2N}\|w\|_2^2
+         +(C/N)^{2N}\sum_k |k|^{2N} B_k^2 .                   
+ \tag{14}\end{equation*}
+For the first boundary integral the bound before summing is
+\(C(2N+1)|k|r_{k,N}e^{C|k|r_{k,N}}r_{k,N}^{-2N}B_k^2\).
+Here \(|k|r_{k,N}\le 2N\). The other integral is bounded similarly. Each sum is absolutely convergent for fixed \(N\) by rapid decrease.
+
+Young's convolution inequality applied to (13) yields
+\[
+ \sum_k |k|^{2N}B_k^2\le
+ C^{2N}\sum_m |m|^{2N}|z_m|^2+(CN)^{2N}\|w\|_2^2 .
+\]
+Indeed \(|k|^N\le 2^N(|m|^N+|k-m|^N)\),
+\(\sum_j|j|^N e^{-\delta|j|}\le (CN)^N\), and \(\|z\|_2\le C\|w\|_2\) by (12) and the finite low rows. All \(a_k\) for \(|k|\) above a fixed cutoff occur in the inner sum in (14), uniformly for large \(N\). Keeping only these terms, using convergence of \(S\), and allowing the finite low rows in the constant gives
+\[
+ (2N+1)\pi^{-2N}\sum_k |k|^{2N}|z_k|^2
+     \le C_w^{2N}+(C/N)^{2N}\sum_k |k|^{2N}|z_k|^2 .
+\]
+Absorb the last term. Any fixed nonzero \(z_k\) would now imply a uniform upper bound on \(|k|\) by taking \(2N\)-th roots. This proves finite support. Equation (13) gives exponential decay of \(w\).
+
+Consequently the error in (14) grows at most exponentially. Fix any \(k\) and any resonance \(0<|t|<r\). It occurs in (14) for every sufficiently large \(N\). Positivity implies \(D_k(t)=0\) when \(|t|\) is below a positive cutoff independent of \(k\). To see that (11) is now an actual holomorphic sum near zero, use a smaller fixed \(r\) with \(2r\) below this cutoff. The same circles with radii in \([r,2r]\) bound the pole-free primitives by the maximum principle. Choose \(r\) small enough that the exponential decay in \(B_k\) dominates (12). Normal convergence on a smaller disk and termwise differentiation prove the last assertion. \(\square\)
+
+For the outer model (12) follows immediately from (7) and (10), using \(D_k,E_k=O(|u|B_k)\) and \(D'_k,E'_k=O(B_k)\) on a disk. To check (13) let \(T:w\mapsto z\) equal convolution by \(\kappa d\) in all low rows. In the high rows
+\[
+    T_{km}=\frac{g(a_k)}{a_k}d_{k-m}\cos((k-m)a_k).
+\]
+Thus \(|T_{km}-\kappa d_{k-m}|\le C|k|^{-2} e^{-\sigma'|k-m|}\) there, by (7). In the matrix norm given by the larger of the supremum row and column sums of \(|T_{km}|e^{\eta|k-m|}\) the perturbation is arbitrarily small for sufficiently high cutoff. This norm is submultiplicative. The convolution has a bounded inverse in the same norm for small \(\eta>0\), since \(1/d\) is analytic on a strip. The Neumann series gives an inverse with exponentially decreasing entries. Convolving with the weight in (12) gives (13), possibly with smaller exponent.
+
+It remains to see resonances away from zero. Lemma 2 gives a strip of analyticity of \(w\). By (7) and (10) the functions on the right of (10) sum normally just above each compact real subinterval of \((0,\pi/2)\), on a sufficiently thin open upper strip. Indeed \(D_k,E_k\) and their derivatives decay exponentially there, the trigonometric factors cost at most \(e^{2|k\Im u|}\), and \(\cot(ku)\) and its derivative grow at most polynomially in \(|k|\) on compact subsets of that open strip. The identity theorem from the disk in Lemma 2 gives equality to \(c_0DB(H)p\) there. For \(0<t<\pi/2\), multiply (9) at \(u=t+iy\) by \(y^2\) and let \(y\downarrow0\). Since \(|\sin(ku)|\ge\sinh(|k|y)\), dominated convergence gives
+\[
+            0=-\sum_{k\ne0:\,kt\in\pi\mathbb Z}|D_k(t)|^2 .
+\]
+We have thus obtained
+\begin{equation*}
+        D_k(\pi p/k)=0,\qquad k\ge3,\quad 1\le p<k/2 .       
+ \tag{15}\end{equation*}
+No information on actual action values away from zero was used.
+
+\subsection*{6. Inversion for the outer model}
+
+Divide (15) by \(g(\pi p/k)>0\). By (7) the even function on \(\mathbb Z/k\mathbb Z\)
+\[
+   A(p)=\sum_{j\in\mathbb Z} d_{2j}w_{k-2j}\cos(2\pi jp/k)
+\]
+is supported at zero for odd \(k\), and at zero and possibly \(k/2\) for even \(k\). The discrete Fourier transform gives
+\[
+ b_r=\sum_{j\equiv r\ (k)}d_{2j}w_{k-2j}
+       +\sum_{j\equiv-r\ (k)}d_{2j}w_{k-2j}.
+\]
+This is constant in \(r\) for odd \(k\). It depends only on the parity of \(r\) for even \(k\).
+
+Fix any integer \(m\) and take \(k\to\infty\) with its parity. Set \(r=(k-m)/2\). Then
+\begin{equation*}
+     Q^{-k/2} b_{(k-m)/2}\longrightarrow
+        \frac{\pi}{K}\left(Q^{-m/2}w_m+Q^{m/2}w_{-m}\right).     
+ \tag{16}\end{equation*}
+Indeed the terms with \(j=r,k-r\) give the two displayed coefficients. Those with \(j=-r,r-k\) contain \(w_{2k-m},w_{2k+m}\) and tend to zero after scaling. All remaining terms are bounded by a geometric tail tending to zero by (7). When \(m=0\) the coincident terms are counted with multiplicity as required by the two sums.
+
+For odd \(m\) the right side is independent of \(m\). One complex constant therefore determines all odd coefficients, since \(w_{-m}=\overline{w_m}\) and the two weights are unequal. For even \(m\) the right side is constant on each residue class modulo four. The class of zero vanishes by (8). The other class contributes at most one real parameter since (8) forces all those coefficients to be imaginary.
+
+Hence the linear conditions (8) and (15) have real solution space of dimension at most three. Translations and rotations preserve every action. Their three derivatives \(\cos\theta,\sin\theta,H'\) satisfy (1) for suitable accelerations, hence satisfy (8) and (15). They are independent, since \(H'\) is nonzero and \(\pi\)-periodic. Every linear combination is realized by a path of isometries. This proves Theorem 1.
+
+\subsection*{7. Consequences for actual tables}
+
+Translate the table to kill the first harmonic of \(h\), and rotate it to make the second Fourier coefficient real and positive. These operations are smooth near \(H\). Indeed \(\langle H\cos(2\theta)\rangle>0\) since \(H\) is a strictly increasing function of \(\cos(2\theta)\). The three gauge conditions exclude the entire space of infinitesimal isometries.
+
+Suppose a smooth path of normalized tables through \(H\) has fixed formal coefficients to every order in its path parameter \(t\). If the first nonzero deformation is \(t^m v\), write \(p/2\) for its coefficient of degree \(2m\). Comparing orders \(m\) and \(2m\) gives (1). The intervening powers cannot contribute to the quadratic term at order \(2m\). Theorem 1 and normalization imply \(v=0\), a contradiction. This proves flatness.
+
+For a finite-dimensional real-analytic family \(h_\tau\), let \(D(\tau)\) be the squared \(L^2\) distance from its normalized support function to \(H\). This scalar is analytic, even if the rotated support function need only be smooth in the parameter. Indeed the squared norm is unchanged by rotation. In the cross term rotate the analytic function \(H\) instead, through the analytic phase of the second harmonic. Translation merely removes the first harmonic.
+
+The differences of all action coefficients are analytic germs at the reference parameter, by Section 2. By Noetherianity of the ring of convergent power series in finitely many variables, some finite subset generates their ideal. If noncongruent tables matching this subset accumulate at the reference parameter, apply \href{https://www.numdam.org/article/PSMIR_1986___4_29_0.pdf}{Ruiz, Curve Selection (7.2)} to the common zero set of this subset with \(D>0\). This gives an analytic arc through the reference parameter in that set for positive arc parameter. Every action difference vanishes as a germ along this arc by ideal membership. No common domain for all the identities is needed. The preceding flatness argument makes \(D\) flat on the arc. Its analyticity makes it identically zero there near the endpoint, a contradiction. Taking the highest degree in the finite subset proves the second consequence and also excludes every nontrivial analytic deformation.
+
+These conclusions concern a fixed arbitrary finite-dimensional family. The neighborhood and the number of coefficients are allowed to depend on the family. Neither a uniform bound on that number nor rigidity in a full smooth neighborhood follows from this argument.
+\section{Nonlinear Local Recognition in Both Models}
+
+
+We treat the separate inner and outer-length questions of \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-8134}{PC-8134}. The data are \textbf{only formal coefficients}. No actual periodic length, caustic, marked function on an interval or continuity of an isospectral path is assumed.
+
+\subsection*{1. The result}
+
+Let \(H(\theta)=(a^2\cos^2\theta+b^2\sin^2\theta)^{1/2}\) with \(a>b>0\). Let \(B\) denote either the formal negative inscribed perimeter per step or the formal positive circumscribed perimeter per step, at rotation number zero.
+
+\textbf{Theorem.} For each fixed \(H\) there exists a neighborhood of \(H\) in \(H^8(\mathbb T)\) such that every smooth support function \(h\) of positive curvature in that neighborhood satisfying
+\begin{equation*}
+                              B(h)=B(H)                         
+ \tag{1}\end{equation*}
+is the support function of a Euclidean copy of the given ellipse. The equality is coefficientwise in just the chosen model. The neighborhood can be taken in Hausdorff distance by the compactness argument in the companion round case.
+
+The estimates in §§2--7 are uniform at fixed larger semiaxis when the eccentricity tends to zero. We use this in the companion paper. A disk itself follows already by strict concavity of the integral of the cube root of the radius of curvature at fixed perimeter.
+
+The outer calculation and the inner calculation analyze second variations. They imply local recognition in every prescribed finite-dimensional analytic family. Their qualitative kernel statements alone do not imply the theorem here. A normalized sequence of putative counterexamples in an infinite-dimensional neighborhood could escape to arbitrarily high frequencies. Also the linearized action could become unbounded after division by the \textbf{square} of the size of the deformation. We give quantitative estimates for both issues.
+
+We measure a Taylor coefficient of high and varying order. Its quadratic contribution has positive double-pole terms. In the cubic contribution a pole always carries a first-order resonance, even for the inner action with its varying Hessian weight. Extracting this factor is needed to control the error at the chosen order. A separate estimate of the doubly symmetric displacement then gives compactness after normalization.
+
+\subsection*{2. Notation and linear estimates}
+
+By scaling put \(a=1\), \(b=\sqrt{1-e^2}\) with \(0<e\le e_1<1\). Constants may depend on \(e_1\) and are uniform down to arbitrarily small positive \(e\). We use \(s=2u\) for the step and \(u/\pi\) for the rotation number. All angles have period \(2\pi\), with normalized integrals. At \(H\) write \(y(x,s)\) for the angle parametrizations of the two calculations, in the outer case \(y(x,s)=\Theta(x)\). In the inner case the angle is that of the normal to a chord as in (18) of the inner calculation. The impact coordinate can be fixed so that the angle for the edge between phases \(x,x+s\) uses the impact at \(x+s/2\). Put \(y_0(x)=y(x,0)\). All reference coordinates and their inverses are analytic on uniform small strips in \(x,s\). This follows from the displayed Jacobi coordinate formulas in the two calculations by analytic inversion at the grazing end. Their real derivatives in angle are bounded above and below there. At \(e=0\) the coordinates are translations.
+
+Put \(v=h-H,\ w=v\circ y_0,\ \epsilon=\|w\|_{H^8}\). Use the support-linear generating functions \(L_h\) of the two calculations. Let
+\[
+ W=-(L_H)_{12}(y,y_+) y_x y_{x,+},\quad
+ c=\langle W^{-1}\rangle^{-1},\qquad
+ V=L_v(y,y_+),\qquad D_n(u)=\tfrac12 e^{-\mathrm i n u} V_n(2u),
+\]
+where \(+\) indicates shift by \(s\), and subscripts \(n\) indicate Fourier coefficients in \(x\). The function \(c\) is analytic with a simple zero at zero. The formula for \(D_n\) here agrees with the inner one. In the outer calculation it equals \(\cos(nu)D_n^{\rm out}+\sin(nu)E_n^{\rm out}\) in that paper's notation. Thus its modulus agrees at each resonance \(nu\in\pi\mathbb Z\).
+
+Complete the high rows \(z_n=D_n(\pi/|n|)/(\pi/|n|)\) for \(|n|\ge n_0\) to an invertible linear map \(w\mapsto z\) by the completions of the two calculations. In the outer case our high rows already have the opposite sign to the high rows of that calculation because \(\cos(n\pi/|n|)=-1\). In the inner case the input of that calculation is \(w/\ell\) in the reference coordinate, a fixed analytic multiplier and its inverse. We will use
+\begin{equation*}
+            |z_n|\le C\sum_m e^{-\sigma|n-m|}|w_m|,\qquad
+            |w_n|\le C\sum_m e^{-\sigma|n-m|}|z_m|.             
+ \tag{2}\end{equation*}
+In operator notation both matrices have these entrywise bounds. The cutoff \(n_0\) may be increased arbitrarily with the low rows filled as in those calculations. Indeed the high rows are a perturbation of a nonvanishing analytic multiplier by entries \(O((1+|n|)^{-1}e^{-\sigma|n-m|})\). This follows for the outer model from (7) and for the inner model from (21) there. The weighted matrix-norm Neumann series is uniform, including for complex \(e\) near zero after taking the analytic even extensions of the Jacobi formulas. The maps preserve the splitting into even and odd functions and the splitting under translation by \(\pi\), because the angle changes and multipliers in the formulas respect these symmetries. In particular (2) holds for the even, \(\pi\)-periodic projections on both sides.
+
+Fix a small constant \(\rho>0\) and take \(n_0\) so large that \(\pi/n_0<\rho/2\). For large integers \(N\) put
+\begin{equation*}
+ X_N=\sum_n(1+|n|)^{2N}|z_n|^2+
+       \sum_{n\ne0}\ \sum_{\substack{t=\pi p/|n|,\ p\ge1\\
+                               t\le\rho,\ |n|t\le N}}
+                              \frac{|D_n(t)|^2}{t^{2N+2}}.       
+ \tag{3}\end{equation*}
+On the real step interval \(|u|\le2\rho\), \(|D_n(u)/u|\le C\epsilon(1+|n|)^{-4}\) by the explicit first variation and integration by parts. Thus the sum of the same base weights \(|D_n(t)/t|^2\) without powers of \(t^{-1}\) is \(O(\epsilon^2)\), even with all resonances up to \(2\rho\). The first sum in (3) and (2) give
+\begin{equation*}
+ \|w\|_{H^N}\le C^N\left(\sqrt{X_N}+N^N\epsilon\right),\qquad
+ \|w_{|n|>N^2}\|_{H^N}\le C^N\left(\sqrt{X_N}+\epsilon\right).   
+ \tag{4}\end{equation*}
+Here and below use weights \(1+|n|\) in Sobolev norms. For the second estimate, in the convolution split at \(|m|=|n|/2\). On the part below it the exponential tail absorbs the weight since \(|n|>N^2\). The other part costs at most \(2^N\) by Young's inequality. This estimate also holds with \(c_*N^2\) in the cutoff for any fixed \(c_*>0\).
+
+We recall the exact consequence of the quadratic calculations. Write
+\[
+                 \mathcal Q=-c D^2 B(H)[v,v],
+                         \qquad Q_N=[u^{2N}]\mathcal Q .
+\]
+For sufficiently large \(N\),
+\begin{equation*}
+ \begin{split}
+      X_N&\le C^N(|Q_N|+\epsilon^2),\\
+      |Q_j|&\le C^j\left(\epsilon^2+
+                       \epsilon^{\,2-2j/N} X_N^{\,j/N}\right)
+                                   \quad(1\le j\le N/3).       
+ \end{split}
+ \tag{5}\end{equation*}
+To check this, use (10), (14) of the outer calculation and (20) of the inner calculation with \(s=2u\). In the inner case the terms outside the differentiated cotangent sum have a holomorphic bound \(C\epsilon^2\) on a fixed disk, by (21) and the fixed impact parameter. For \(Q_j\) the double-pole sum counts resonances with \(|t|<r_{n,j}\), where the radii may be chosen between \(\min(\rho,j/|n|)\) and twice that number. The terms in the sum are \((2j+1)|D_n(t)|^2/t^{2j+2}\) and are nonnegative, with the same squared modulus under changing both signs of the frequency and the argument. Radii may always be chosen off the real poles. The error is bounded by
+\[
+       C^j\epsilon^2+(C/j)^{2j}\sum_n(1+|n|)^{2j}|z_n|^2
+\]
+by (2) and (14) there. The sum at \(j=N\) contains the second sum of (3), and its first resonances control the first sum up to a factor \(C^N\) and finitely many low rows. The error with \(N^{-2N}\) can be absorbed. For \(j\le N/3\) every counted resonance with \(t\le\rho\) appears in (3), since \(|n|t\le2j\). The rest costs \(C^j\epsilon^2\). H\"{o}lder interpolation with the base weights proves the upper estimate, increasing \(C\) for finitely many low orders. Negative resonances have identical magnitudes here by the symmetric midpoint formulas.
+
+\subsection*{3. A uniform bound for the nonlinear coefficients}
+
+Write
+\[
+             B(H+v)=B(H)+DB(H)v+\sum_{m\ge2}\mathcal B_m(v)
+\]
+as a Taylor expansion in the displacement, taken separately at each step order. We justify this expansion below. For each \(m\ge2\) the coefficient of order \(2j\) of \(c\mathcal B_m\), written as a sum over the Fourier indices \(n_1,\ldots,n_m\) of the factors \(w_{n_i}\), has summands bounded by
+\begin{equation*}
+ C^{m+2j} e^{-\sigma_1|\sum n_i|}
+    (2j+\textstyle\sum |n_i|)^{2j-4}
+                            \prod_{i=1}^m (1+|n_i|)^2 |w_{n_i}|,
+                      \qquad j\ge2 .                            
+ \tag{6}\end{equation*}
+The bound allows an ordered multilinear expansion. Symmetrizing over the factors does not increase it. The coefficients with \(j<2\) vanish for \(m\ge2\).
+
+Here is a derivation that keeps the growth in \(j\) explicit. Work in the fixed coordinate \(x\) given by \(y_0\). Remove the perimeter primitive from \(L_h\), with its respective sign, and call the resulting increment \(D_h(x,x+d)\). It is linear in the support. It vanishes cubically in \(d\) by the two action formulas. Its cubic coefficient at \(H\) is a positive constant \(A\), since \(y_0\) is the normalized grazing coordinate. For an input Fourier mode \(v_n(\theta)=\exp(\mathrm i n y_0^{-1}(\theta))\), write
+\[
+ \frac{\partial_d D_{v_n}(x,x+d)}{d^2}
+                         =\exp(\mathrm i n x)\,U_n(x,d).
+\]
+On a fixed small complex strip in \(x\) and disk in \(d\),
+\begin{equation*}
+                   |U_n(x,d)|\le C(1+|n|)^2 e^{C |n||d|}.        
+ \tag{7}\end{equation*}
+Indeed the derivative is a sum of bounded analytic factors times values of the mode at the two endpoints and possibly at their angular midpoint, and a term with its angular derivative multiplied by \(O(d)\). The constant and linear orders cancel. For \(|d|\le(1+|n|)^{-1}\) use Taylor's formula or Cauchy estimates at that scale after factoring out \(\exp(\mathrm i n x)\). For larger \(|d|\) divide the direct bound \(C(1+|n d|)e^{C|n||d|}\) by \(|d|^2\). The same estimate at \(n=0\) with a changed constant holds for the reference input \(H\).
+
+For a mean-one density \(a_*(x)\) in this coordinate, let the forward displacement \(d\) satisfy
+\(s=d\int_0^1 a_*(x+t d)\,dt\).
+The mean action after removal of the perimeter and division by \(s^3\) is \(\langle a_* D_h(x,x+d)\rangle/s^3\). The coefficient at order \(l\) in \(s\) is, by formal Lagrange inversion,
+\begin{equation*}
+ \frac{1}{l+3}\left\langle a_*(x)[z^l]
+      \frac{\partial_z D_h(x,x+z)}{z^2}
+             \left(\int_0^1 a_*(x+t z)\,dt\right)^{-l-3}
+                                  \right\rangle .              
+ \tag{8}\end{equation*}
+This density parametrization is equivalent to the stationary lifts of the two calculations, as in the density proof. Indeed the density is the derivative of the inverse lift, determining the lift up to irrelevant input translation. At the reference, the order-zero expression is \(A\langle a_*^{-2}\rangle\), so the projected Euler derivative linearized at \(a_*=1\) is multiplication by \(6A\) on mean-zero functions. For \(H+\lambda v\) the stationary density at step zero is the normalized cube root of the cubic coefficient of \(D_{H+\lambda v}\). It and the inverse projected Hessian there are analytic for \(|\lambda|\epsilon\) sufficiently small, uniformly in the desired step order. For the inverse, divide by the nonvanishing pointwise multiplier and use a scalar to impose mean zero. The multiplier and its reciprocal are uniformly close to constants. All higher step coefficients are determined by this same inverse and finitely many differentiations and products. This proves convergence of each displacement expansion at \(\lambda=1\) for small \(\epsilon\), with no requirement of convergence in \(s\).
+
+For the joint coefficients expand (8) in \(a_*-1\), and also its projected Euler derivative. Varying a shifted density and transferring the shift by translation of \(x\) only replaces argument shifts by others of size at most \(2|z|\). The projection may introduce a new average. A term of degree \(k\) in \(a_*-1\) at step order \(l\) has numerical factors and number of choices bounded by \(C^{k+l+1}\), by the binomial expansion and the choice of the varied factor. There is at most one displacement mode at each such operation. Recursively substitute the projected equation solved with the constant inverse \(1/(6A)\), omitting its linear term at zero and its vanishing constant at zero. In the resulting ordered trees, every leaf and every unary vertex apart from the final action root carries positive step order or a displacement. There are \(O(m+l+1)\) vertices, since branching vertices are bounded by the number of leaves. The total count with assigned step orders and displacement positions is at most \(C^{m+l+1}\), by the count of ordered rooted trees and weak compositions of \(l\).
+
+For explicit control of each tree, let \(l_i\) be the orders of its coefficient extractions, with sum \(l\). Put \(X=\sum |n_i|\) over its displacement inputs. Use a separate small Cauchy circle at each positive \(l_i\) of radius \(\alpha l_i/(1+l+X)\), and evaluation at zero for the other vertices. Here \(\alpha>0\) is a sufficiently small fixed number. Every argument is a base angle plus a sum of shifts along a tree path, of total size at most \(2\alpha l/(1+l+X)\). Thus by (7) the exponentials in the shifts cost at most \(e^{C l}\). Move all base integration angles by the same small imaginary amount with sign chosen to obtain \(e^{-\sigma_1|\sum n_i|}\) from the factored modes. This is legitimate by periodicity and the fixed analytic strip, including for averages from projections. All coefficient extractions together cost at most \((C(1+l+X))^l\). In \(c\mathcal B_m\) we have \(l\le 2j-4\) because of the extracted \(s^3\) and the simple zero of \(c\). Multiplication by its analytic coefficients and \(s=2u\) preserve (6). The calculation for smooth \(w\) follows by truncation at each fixed multilinear and step order.
+
+\subsection*{4. Choosing the order and separating the cubic term}
+
+Take \(N\) to be the largest integer with \(\epsilon N^N\le1\), for \(0<\epsilon\) small. In particular
+\begin{equation*}
+                 N^N\le\epsilon^{-1}<(N+1)^{N+1}
+                                         \le C N\,N^N .       
+ \tag{9}\end{equation*}
+The following bounds follow from (6) for \(2\le j\le N\) and \(m_0=3,4\),
+\begin{equation*}
+ \sum_{m\ge m_0}|[u^{2j}]c\mathcal B_m|
+       \le C^j\epsilon^{m_0-2}
+                   \left(\|w\|_{H^j}^2+j^{2j}\epsilon^2\right). 
+ \tag{10}\end{equation*}
+To see this, when the total absolute frequency \(X\) is \(O(j)\), use the second term and the summable weights \((1+|n|)^2|w_n|\). If \(|\sum n_i|>X/2\), the exponential in (6) gives the same estimate by maximization over \(X\). Otherwise for \(X\ge j\) the two largest frequencies in magnitude are each at least \(X/(4m)\). Charge the power \(2j-4\) to these two factors, with exponents \(j-2\) each, at cost \((Cm)^{2j}\). Sum those two factors in \(\ell^2\) using the exponential convolution in their signed sum, and the others in \(\ell^1\). The choice of the two positions costs at most \(m^2\). The remaining sum of \(C^m m^{2j+2}\epsilon^{m-m_0}\) is at most \(C_1^j\) by (9), since the successive ratios for \(m\ge m_0\) tend uniformly to zero with \(\epsilon\).
+
+By (4), (9) and (10), the terms of degree at least four at \(j=N\) are bounded by
+\begin{equation*}
+                         C^N(\epsilon^2 X_N+\epsilon^2).       
+ \tag{11}\end{equation*}
+At degree three we may first replace \(w\) by its truncation \(w^L\) to \(|n|\le N^2\), at cost
+\begin{equation*}
+                           C^N\epsilon(X_N+\epsilon^2).        
+ \tag{12}\end{equation*}
+In the omitted portion \(X>N^2\). If the signed sum exceeds \(X/2\) in magnitude, the exponential in (6) absorbs the entire power. In the remaining case, both charged factors have indices at least \(N^2/12\) and use the second argument of (4).
+
+We shall prove the refined estimate
+\begin{equation*}
+          |[u^{2N}]c\mathcal B_3(v)|
+                  \le o(1) X_N + C^N\epsilon^2,                
+ \tag{13}\end{equation*}
+where the small coefficient here can be taken \(C_1^N\epsilon+\exp(-M N)\) for any prescribed fixed \(M>0\), changing \(C\) in the second term. A direct application of (10) at this order loses a factor of \(\epsilon^{-1}\).
+
+\subsection*{5. Factoring a resonance at every cubic pole}
+
+Use the truncated displacement in this section, still computing \(X_N\) from the original displacement. Write the action on lifts \(y(x+f(x),s)\) as \(\mathcal A(f)+\lambda\mathcal P(f)\), where \(\mathcal P\) is the term from the truncated support displacement. The mean of \(f\) is zero. Let \(\zeta\) be its formal derivative in \(\lambda\) at zero, given by the linearized stationary equation. Then
+\begin{equation*}
+        \mathcal B_3(v^L)=
+             \tfrac16\mathcal A'''(0)[\zeta,\zeta,\zeta]
+                +\tfrac12\mathcal P''(0)[\zeta,\zeta].         
+ \tag{14}\end{equation*}
+Terms with the second derivative of the solution cancel by the linearized equation. The parametrization and the mean normalization here are immaterial to the stationary value. At \(s=0\) the normalized Euler equation has invertible mean-zero linearization in both coordinates.
+
+To display \(\zeta\), let \(b_0=y_s/y_x\), \(\Delta f=f_+-f,\ \Delta^* f=f_--f\), and now compute \(V,J\) with the truncated displacement, where \(J=(L_{v^L})_2(y,y_+)y_{x,+}\). Set
+\[
+       A_0=0,\qquad A_n=\frac{\mathrm i n V_n}{e^{-\mathrm i n s}-1}
+                 \quad(n\ne0),\qquad \alpha=\langle V_s\rangle .
+\]
+The calculations in §3 of the inner paper apply also to the outer case, where \(b_0=0\). They give
+\[
+     \Delta^* A=V_x,\qquad W(1+\Delta b_0)=c,\qquad
+     V_s=b_0 V_x+(1+\Delta b_0)J,\quad
+     W\Delta\zeta=-A-J+\alpha .
+\]
+In particular
+\begin{equation*}
+       c\zeta=-\Delta^{-1}(A+V_s-\alpha)
+                  -\Pi_0^\perp[b_0(A_--\alpha)],               
+ \tag{15}\end{equation*}
+where the inverse has zero mean and \(\Pi_0^\perp\) removes the mean. Indeed \((\Delta b_0) A-b_0 V_x=\Delta(b_0 A_-)\). This cancellation matters in the inner model.
+
+For a nonzero frequency \(n\), near \(s_0=2\pi p/|n|\ne0\), put \(h=s-s_0\). Then
+\[
+       A_n=-V_n(s_0)/h - V_n'(s_0)
+                    -\tfrac12\mathrm i n V_n(s_0)+O(h).
+\]
+In (15) the \(V_n'\) term therefore cancels before division by \(\exp(\mathrm i n s)-1\). Every negative Laurent coefficient at that pole of an individual term of (15) is proportional to \(V_n(s_0)\). This holds also for the second term, which uses \(A_-\) without a further division. The factor \(c\) has no other zeros on the chosen small disk. In particular a vanishing first resonance cannot generate an independent pole by differentiation in \(s\).
+
+We give the summation estimates for (14) in detail. Expand each factor in Fourier modes before extracting its step coefficient. The derivatives of \(\mathcal A,\mathcal P\) in \(f\) use only the values of the variations at \(x,x+s\), since \(f\) enters only through these arguments. Each summand therefore has three displacement indices, one from each linear factor. In (15) this means the index of \(V\) or \(V_s\) before multiplication by any reference coefficients. For \(\mathcal P''\) it means the Fourier index of its coefficient as a function of \(x\), linear in \(v^L\). All remaining Fourier indices are from analytic reference factors, including \(b_0\) and the coefficients of \(\mathcal A'''\). There are a bounded number of indices in any summand. Their signed sum is zero by averaging. The scalar \(\alpha\) uses index zero. Mean removal can instead be enforced simply by omitting zero output frequencies of \(\zeta\). The only divisors other than powers of \(c\) are \(e^{\pm\mathrm i n s}-1\) at the indicated input frequencies. The total order of each pole away from zero is at most six.
+
+Here and in what follows let \(K\ge1\) be one plus the largest absolute index in a summand. We use three elementary Fourier bounds.
+
+\begin{enumerate}
+  \item On complex steps in a sufficiently small fixed disk, each analytic reference coefficient of index \(l\) has bound \(C e^{-\sigma_2|l|}\). Each linear coefficient of index \(n\), prior to division, has bound
+\end{enumerate}
+\[
+     C(1+|n|)^C e^{C|n||u|}\epsilon .
+\]
+For \(|n|\ge C_2 N^2\) it has bound \(C e^{-\sigma_2 |n|}\epsilon\), after decreasing the step disk and increasing \(C_2\). To see these assertions, each occurrence of a mode \(w_m\) in such a coefficient is a finite sum of bounded analytic multipliers times powers of \(m\) of degree at most two and \(\exp(\mathrm i m X(x,s))\), where \(X(x,0)=x\). Indeed the support is evaluated at the angular endpoints or the angular midpoint, in the fixed \(y_0\) coordinate. For real \(x\), \(|\Im X|\le C |u|\). Shifting the \(x\) contour by a fixed imaginary amount gives an extra bound \(C e^{-\sigma_2 \max(|m|,|n|)}\) when \(|m|,|n|\) differ by a sufficiently large factor, for small steps. This follows from \(X=x+O(s)\) uniformly on the strip, shifting with the sign of \(m-n\). Comparable indices give the asserted bound directly by summing the absolutely summable input weights. Any explicit shift of a Fourier factor by \(s\) costs at most \(e^{2|n||u|}\). Arbitrary fixed derivatives in \(u\) used here cost at most fixed polynomial factors in the input modes and obey the same bounds with increased polynomial powers, since the input norm has eight derivatives or, for higher derivatives, may use the truncation at \(N^2\).
+
+\begin{enumerate}
+  \item At real steps, through the fixed finite derivative orders needed for Laurent coefficients, each such linear factor of index \(n\) has the bound
+\end{enumerate}
+\[
+            (1+K+N)^C \epsilon .
+\]
+It also has the bound
+\begin{equation*}
+        (1+|n|)^N |\text{linear factor}|
+            \le C^N(1+K+N)^C\left(\sqrt{X_N}+N^N\epsilon\right).
+ \tag{16}\end{equation*}
+For comparable indices use (4) and Cauchy--Schwarz, paying a fixed polynomial for the number of truncated modes. For separated indices the exponential absorbs the weight at cost \((CN)^N\). Analytic reference factors retain exponential decay at real steps, including the fixed derivative orders.
+
+\begin{enumerate}
+  \item At any resonance \(u=t\) in (3) assigned to an index \(|n|\le C_2 N^2\), its particular pole factor satisfies
+\end{enumerate}
+\begin{equation*}
+             |t|^{-N}|V_n^L(2t)|
+                              \le C^N(1+N)^C(\sqrt{X_N}+\epsilon).
+ \tag{17}\end{equation*}
+For the original input this follows immediately from (3) and the definition of \(D_n\). For the removed tail, at each such \(n\) use the second bound of (4). For modes \(|m|\ge c|n|\) the factor \(|t|^{-N}\le (|n|/\pi)^N\) is transferred to \((1+|m|)^N\) at cost \(C^N\). In this estimate \(V_n\) itself uses no derivatives of the input, so the remaining sum over comparable modes costs at most a fixed polynomial. For \(|m|\gg |n|\) use the contour bound also to sum over the tail. For \(|m|< c|n|\) from the removed tail, \(|n|\gtrsim N^2\) and the exponential in \(|n|\) absorbs the weight. This proves (17), including the conjugate signs of the resonance. The midpoint Fourier formula gives the same magnitude after sign reversal in the step.
+
+For \(K>C_2 N^2+2\), one factor has the exponential decay of item 1. On a circle of radius \(\alpha/K\) in \(u\), for fixed small \(\alpha\), all reciprocal divisors are bounded by a power of \(K\), and no nonzero pole is enclosed. The coefficient bound for these terms is therefore
+\[
+                  C^N \epsilon^3
+                          \sum_{K>C_2N^2} K^{2N+C}e^{-\sigma_3 K}
+                                    \le C^N\epsilon^3
+\]
+for some \(\sigma_3>0\), counting also the polynomial number of indices at each \(K\). This argument justifies absolute coefficientwise summation. No common domain near zero free of all the poles is required.
+
+It remains to take the coefficients for the finitely many tuples with \(K\le C_2N^2+2\), adjusting \(C_2\) by a fixed factor in (17). Use a circle in \(u\) of radius between
+\(\min(\rho/4,N/(4K))\) and twice this number. The circle can be kept at distance at least \(c K^{-4}\) from all nonzero poles of the tuple. Indeed the interval of radii has length \(\gtrsim K^{-1}\) and there are \(O(K)\) poles. All divisors on the circle have inverses bounded by fixed powers of \(1+K\), using \(|\sin(x+\mathrm i y)|^2=\sin^2x+\sinh^2 y\). Each enclosed nonzero pole is counted in (3) for the associated index.
+
+The coefficient bound from the contour, before summation, is at most
+\[
+              C^N(1+N)^C \epsilon^3\max(1,K/N)^{2N}.
+\]
+For \(K\le N\) this suffices. Otherwise transfer one of the two powers \(K^N\) to a factor of maximal frequency, using (16). Indeed (16) on this contour still holds up to a factor \(C^N\). In item 1 comparable frequencies cost at most \(e^{C K|u|}\le e^{C N}\), and the separated-frequency estimate is unchanged. If the maximal frequency belongs to a reference factor, its exponential decay absorbs \(K^N\) at cost \((CN)^N\). Thus all the boundary terms together cost at most
+\[
+ C^N\left[\epsilon^3+
+     \epsilon^2 \left(\sqrt{X_N}+N^N\epsilon\right)
+                             \max_{K\le C_2N^2+2}(K/N^2)^N\right].
+\]
+The maximum is bounded by \(C^N\).
+
+Now evaluate the residues of the integrands for the coefficient of \(u^{2N}\) at the enclosed nonzero poles. At \(u=t\), at least one Laurent factor must have negative order. Choose one and denote its resonance index by \(n\). By (15) its contribution carries \(V_n^L(2t)\). Fixed-order Taylor coefficients of all other factors there, after extracting any poles, have at most polynomial losses in \(N\) besides the bounds of item 2. Indeed the nonzero divisors at that rational step have size at least \(c/K\), vanishing divisors have simple zeros, and \(|t|\ge c/K\). Only bounded orders are needed. Differentiating \(u^{-2N-1}\) accordingly costs a polynomial times \(|t|^{-2N}\).
+
+Use (17) for one power \(|t|^{-N}\). For the other, a remaining frequency in the signed sum must have size at least \(c|n|\), since the number of terms in that sum is bounded. If it is another displacement frequency, use (16) there and the unweighted estimate for the third displacement. If it is a reference frequency, use exponential decay and the two remaining unweighted estimates. These arguments also apply if the chosen singular term came from the product with \(b_0\) in (15), since that multiplier has its own reference frequency in the signed sum. The total over the polynomially many tuples and poles is at most
+\[
+         C^N\epsilon\left(\sqrt{X_N}+\epsilon\right)
+                              \left(\sqrt{X_N}+N^N\epsilon\right).
+\]
+Thus by (9), (12) and the boundary estimate the cubic contribution is bounded by
+\[
+                C^N\left(\epsilon X_N+
+                              \epsilon\sqrt{X_N}+\epsilon^2\right).
+\]
+Young's inequality with a coefficient \(\exp(-MN)\) on \(X_N\) in the middle term proves (13).
+
+\subsection*{6. Recovering the symmetric part at the moving order}
+
+We introduce the precise norm \(Y\) used for this purpose. In both cases it measures only the part invariant under both axis reflections. Use a real profile \(f\), its even, \(\pi\)-periodic projection \(f^+\), and weights \(d_m^*>0\), putting
+\begin{equation*}
+               Y^2=\sum_{m\ge0}(d_m^*)^2 |f^+_{2m}|^2 .        
+ \tag{18}\end{equation*}
+We will use \(Y\le C\epsilon\), a uniform analytic bound \(CY\) for the first variation on a fixed complex step disk, and the tail estimate
+\begin{equation*}
+ \left(\sum_{m\ge L}(d_m^*)^2 |f^+_{2m}|^2\right)^{1/2}
+       \le C e^{-\sigma_4 L}Y+
+              C\left(\sum_{|n|\ge c_4 L}|z_n|^2\right)^{1/2}.  
+ \tag{19}\end{equation*}
+Replacing the last sum by the respective projected sum also works.
+
+For the outer model use \(f=w\), \(d_m^*=e^{\alpha m}d_{2m}\), with \(\alpha>0\) small enough that \(Q e^\alpha\) is bounded strictly below one throughout the allowed eccentricities. Here \(e^{\alpha m}\) denotes the exponential. The weights have bounded supremum and \(d_k^*\le C d_m^*\) for \(k\ge m\). By (6) of the outer calculation the normalized first variation is
+\[
+      \mathcal L(u)=DB(H)v/(2g(u))=\sum_{m\in\mathbb Z}
+                                     d_{2m} f_{-2m}\cos(2mu).
+\]
+It is bounded by \(CY\) on the whole strip \(|\Im u|\le\alpha/4\).
+
+For the inner model use the impact coordinates \(\varphi,t=\xi_e(\varphi)\) of the inner paper, so \(w(t)=v(m(\varphi))\). Let \(\psi\) be the increasing angle with
+\[
+      \sin\psi=b\sin\varphi/\ell(\varphi),\qquad
+      \cos\psi=\cos\varphi/\ell(\varphi),\qquad
+      f(\psi)\,d\psi=\frac{w(t)}{\ell(\varphi)}\,dt .
+\]
+Here \(\ell^2=1-e^2\sin^2\varphi\). In (21) of the inner calculation write \(k^2=e^2/(1-\lambda)\) and
+\(\tau=\lambda/[b^2(1-\lambda)]\). Then
+\begin{equation*}
+ \mathcal L(\tau)=-\frac{K(k)}{2\sqrt\lambda\,K(e)} DB(H)v
+       =\left\langle f(\psi)(1-e^2\tau\sin^2\psi)^{-1/2}
+                                                        \right\rangle_\psi.
+ \tag{20}\end{equation*}
+The analytic variable \(\tau\) is a uniform local coordinate in \(u^2\), with derivative at zero bounded above and below by positive constants, since \(u=\pi F(\arcsin(\sqrt\lambda/b),k)/(2K(k))\). Take \(d_m^*=(e^2/4)^m\). The Taylor coefficient of degree \(j\) in (20) is
+\[
+           A_j e^{2j}\langle f\sin^{2j}\psi\rangle,\qquad
+                         A_j=4^{-j}\binom{2j}{j}.
+\]
+Here and in these inner weights \(e\) is eccentricity. The trigonometric polynomial in the average has sum of absolute Fourier coefficients one and only the modes \(0,\pm2,\ldots,\pm2j\). Hence the coefficient is bounded by \(4^j Y\). Conversely, writing \(\cos(2m\psi)\) as a Chebyshev polynomial in \(1-2\sin^2\psi\) yields
+\begin{equation*}
+              d_m^* |f^+_{2m}|
+                       \le C^{m+1}\max_{j\le m}|[\tau^j]\mathcal L|.
+ \tag{21}\end{equation*}
+Indeed the sums of polynomial coefficient magnitudes grow at most exponentially by the three-term recurrence, and \(1/A_j\le2j+1\). No inverse power of eccentricity is lost in (21).
+
+To check (19), the map from \(z\) to \(f\) is bounded on \(L^2\) by (2) and, in the inner case, a fixed analytic change of angle with analytic weight. Its entries are exponentially small when \(|m_{\rm out}|\ge C_4(1+|n_{\rm in}|)\). For the change of angle this follows by moving the integration contour a fixed imaginary distance, exactly as in item 1 of §5. The same assertion for the composition follows by splitting the intermediate frequency according to (2). The operators respect the two projections, since the changes of angle commute with the corresponding reflections. Thus
+\[
+ \|f^+_{|n|\ge2L}\|_2
+       \le C \|z_{|n|\ge c_4 L}\|_2+C e^{-\sigma_4 L}\|f^+\|_2.
+\]
+We used also the bounded inverse, on this projection. Absorb the high portion of the last term to the left. Multiply by \(\sup_{m\ge L}d_m^*\), bounded by a constant times the minimum weight below \(L\), to get (19).
+
+\subsubsection*{Closing the estimates}
+
+Using the coefficient equality (1), (5), (11), (13) and the analytic first variation estimate, we have
+\begin{equation*}
+                            X_N\le C^N(Y+\epsilon^2).          
+ \tag{22}\end{equation*}
+Here choose the arbitrary exponential in (13) small enough to absorb even after the factor \(C^N\) in (5). The other multiples \(C^N\epsilon\) are small by (9).
+
+We claim
+\begin{equation*}
+                            Y\le C^N\epsilon^2.                
+ \tag{23}\end{equation*}
+Suppose on the contrary \(Y\ge e^{A N}\epsilon^2\) for a sufficiently large fixed \(A\) to be chosen. Set \(R=(Y+\epsilon^2)/\epsilon^2\). For \(j\le N/4\), (5), (22) and (10) give
+\begin{equation*}
+            |[u^{2j}]c DB(H)v|
+                           \le C^N \epsilon^2 R^{1/4}.         
+ \tag{24}\end{equation*}
+Indeed the quadratic bound is immediate. For the terms of degree at least three, (2), H\"{o}lder interpolation in \(z\), and (22) give
+\[
+      \|w\|_{H^j}^2\le C^N\epsilon^2(R^{j/N}+j^{2j}).
+\]
+The extra factor \(\epsilon\) in (10) absorbs \(j^{2j}\) by (9). All constants here are independent of \(A\). Dividing by the two simple zeros in the analytic normalization of \(\mathcal L\), and using the uniform local inverse in (20) for the inner case, gives the same bound with \(C\) enlarged for at least the first \(\lfloor N/10\rfloor\) Taylor coefficients of \(\mathcal L\) in \(u^2\) or \(\tau\). Indeed composition and multiplication by fixed analytic germs cost at most an exponential in the order by Cauchy estimates. The variation is odd before the normalization. The \(j=0\) coefficient of the product in (24) vanishes.
+
+Relative to \(Y\), these bounds are \(O(C^N\exp(-3AN/4))\). In the inner case (21) now shows that the part of (18) for \(m<\eta N\), with any fixed sufficiently small \(\eta>0\), has norm \(o(Y)\) on choosing \(A\) large. In the outer case the strip bound and the small Taylor coefficients show \(|\mathcal L|\le C Y e^{-cN}\) on a small disk about zero. By the three-circles theorem on finitely many overlapping disks in the strip, the same holds on the real period with a possibly smaller \(c>0\). Explicitly one may use a fixed radius \(r_0\) small enough for disks of radius \(4r_0\) to stay in the strip. A small bound on radius \(r_0\) propagates to radius \(2r_0\) with exponent halved, and thence to the next center displaced by \(r_0\). Taking Fourier coefficients and choosing \(\eta>0\) small enough to absorb \(\exp(\alpha\eta N)\) gives the same \(o(Y)\) assertion in the outer case. The constants determining \(\eta\) can all be fixed once the preliminary lower threshold on \(A\) is met.
+
+On the other hand take \(L=\lfloor\eta N\rfloor\) in (19). The last term is at most
+\[
+          C(c_4 L)^{-N}\sqrt{X_N}
+                 \le C_\eta^N\epsilon\sqrt{Y+\epsilon^2},
+\]
+by (9) and (22). Taking \(A\) still larger makes this \(o(Y)\) as well. The two parts cannot both be \(o(Y)\), proving (23). In particular
+\begin{equation*}
+                              X_N\le C^N\epsilon^2.             
+ \tag{25}\end{equation*}
+
+\subsection*{7. The normalized limit and proof of the theorem}
+
+Normalize translations by killing the first support harmonic. Normalize rotations by making the second harmonic real and positive. At a noncircular ellipse its second harmonic is real and strictly positive, since the support is a strictly increasing function of \(\cos(2\theta)\). Thus the normalized supports still tend to \(H\) if the original ones do. Suppose there is a sequence of noncongruent supports tending to \(H\) in \(H^8\) and satisfying (1). Use \(\epsilon,N,w\) separately along the sequence. Then \(\epsilon\to0\) and \(N\to\infty\).
+
+By (25) and H\"{o}lder interpolation with \(\|z\|_2\le C\epsilon\), for each fixed integer \(j\) the \(H^j\) norms of \(z/\epsilon\) stay bounded. Equation (2) gives the same assertion for \(w/\epsilon\). Extract a subsequence converging in every fixed smooth norm. The limit \(w_*\) has \(H^8\) norm one. Write \(v_*=w_*\circ y_0^{-1}\). The linearized mean of \(v_*\) vanishes, either by (23) and (9) or by differentiating the coefficient equality at each fixed order. By (25), at every fixed resonance with \(0<t<t_*\) and \(nt\in\pi\mathbb Z\), \(n\ne0\),
+\[
+                 |D_n(t)|/\epsilon \le t (C t)^N\longrightarrow0 ,
+\]
+where \(t_*>0\) is chosen sufficiently small independent of the frequency. The order cutoff \(|n|t\le N\) eventually permits each fixed test. Thus all these linear resonances vanish for \(v_*\).
+
+For the outer model this is precisely the input of the small-interval lemma. For the inner model, (21) of the inner calculation says that the function \(v_*(m(\varphi))/\ell(\varphi)\) has constant linear orbit sums at all rational rotations in a small open interval. Indeed every nonzero multiple of the reduced denominator has zero Fourier coefficient in the corresponding Jacobi angle. Apply \href{https://arxiv.org/pdf/2610.24848}{Huang, Theorem 1.4} with the angular origin shifted by \(\pi/2\), from \((a\cos\phi,b\sin\phi)\) to \((a\sin\varphi,-b\cos\varphi)\). It gives
+\[
+          v_*(m(\varphi))\in
+           \ell(\varphi)^{-1}
+               \operatorname{span}\{1,\cos\varphi,\sin\varphi,
+                                           \cos2\varphi,\sin2\varphi\}.
+\]
+The doubly symmetric part is zero by the vanishing mean in (20)--(21), eliminating the constant and \(\cos2\varphi\) in this numerator. The remaining three terms are precisely the two translations and the rotation, by the formulas for the normal at impact. Huang's linear classification is an external result. It does not require an actual nearby integrable billiard.
+
+In either case \(v_*\) is an infinitesimal isometry. Its first harmonic vanishes, and the imaginary part of its second harmonic vanishes. These conditions exclude the entire isometry space since \(H'\) has a nonzero imaginary second harmonic. This contradicts the norm of \(w_*\), proving the fixed-ellipse theorem.
+
+\subsection*{8. Scope}
+
+The result uses the full formal sequence of a single model, and arbitrary smooth comparison directions are allowed. None of the estimates assumes an analytic comparison boundary. The proof gives local recognition and the estimates needed for the round case. It does not rule out a distant isospectral comparison at an arbitrary fixed eccentricity.
+\section{Global Recognition of Sufficiently Round Ellipses}
+
+
+Use either the inner or the outer-length billiard separately. The data are equality to every order at zero of the formal Mather action, in the sign convention of the local paper.
+
+\textbf{Theorem.} There exists \(e_0>0\) such that every ellipse of eccentricity \(e<e_0\) is determined among \textbf{all} smooth positive-curvature tables by the formal expansion in the chosen model, up to a Euclidean isometry. For any fixed ellipse, the neighborhood in the local theorem can be taken in Hausdorff distance.
+
+This uses no proximity of the comparison table in the global assertion, no symmetry assumption, no equality of actual values of the Mather function, and no data from the other model. The \href{https://github.com/fykuang02/PC-8134/blob/v1/README.md}{earlier B-level answer} obtains near-circle recognition by combining the two models and gives harmonic restrictions separately. Here the proof is independent of that answer. The global assertion at an arbitrary eccentricity remains open.
+
+\subsection*{1. Compactness in the two models}
+
+Use \(r=h+h''\), \(c_*=\langle r^{1/3}\rangle\), \(dx/d\theta=r^{1/3}/c_*\), and \(U(x)=\log(d\theta/dx)\). Then
+\[
+      \langle e^U\rangle=1,\quad r=c_*^3 e^{-3U},\qquad
+      P/(2\pi c_*^3)=\langle e^{-2U}\rangle.
+\]
+Here and throughout this section the exponential is written with base \(e\). The coefficient of step \(s\) gives the signed perimeter divided by \(2\pi\), and the next term gives \(c_*\). Write the remaining series after subtracting the linear term and dividing by \(c_*^3s^3\) as \(\sum F_j s^{2j}\). Its leading term is \(1/24\) in the inner and \(1/12\) in the outer case.
+
+For either model we have for \(j\ge1\)
+\begin{equation*}
+             F_j=d_j\langle |U^{(j)}|^2\rangle+\mathcal R_j,
+                                 \qquad d_j\ne0,              
+ \tag{1}\end{equation*}
+where \(\mathcal R_j\) involves derivatives of orders at most \(j-1\), with total differential degree at most \(2j\), in finite products of integrals of smooth coefficients in \(U\) times differential monomials. For the inner model see the direct hierarchy calculation. The first nonconstant coefficients in the two models are
+\begin{equation*}
+            F_1^{\rm in}=-\langle 8(U')^2+e^{2U}\rangle/1920,
+       \qquad F_1^{\rm out}=\langle (U')^2+2 e^{2U}\rangle/240. 
+ \tag{2}\end{equation*}
+The inner formula also follows from (4) in the regularity paper by averaging. Stationarizing the density does not change the first correction since the leading term is stationary at density one.
+
+Here are the outer details. For \(\alpha<\beta\) with \(\beta-\alpha<\pi\), subtract the perimeter primitive from the support action of the outer calculation. The result is
+\begin{equation*}
+  \int_\alpha^\beta r(t)
+       \left(\frac{\cos(t-(\alpha+\beta)/2)}
+                        {\cos((\beta-\alpha)/2)}-1\right)dt . 
+ \tag{3}\end{equation*}
+This follows by integration by parts against \(r=h+h''\), as the parenthesis vanishes at both endpoints and its second derivative plus itself is \(-1\). On a coordinate interval \([x,x+d]\), write \(t=\theta(x+v)\), so \(r(t)dt=c_*^3 e^{-2U(x+v)}dv\). The leading bracket in (3) is \((t-\alpha)(\beta-t)/2\), with at least two extra angular powers in every later term. This proves exactly the differential-degree property of the chord series used in the density calculation of the inner hierarchy. In the leading bracket constants added to \(U\) cancel between the two angular differences and the weight. Hence the highest differential degree has constant coefficients. The same formal mean, density inversion and integration by parts as in that calculation give the structure in (1). At constant profile, the expansion of \(2\tan(s/2)-s\) gives the \(e^{2U}/120\) term of (2). The order-two linear derivative \(U''\) integrates to zero by constant coefficients.
+
+To find the squared derivative constant at any order, take the support variation \(v=\cos(n\theta)\) at the unit circle. By (9) of the outer calculation, the Hessian of the action is
+\[
+       -\frac{\langle v^2\rangle}{\sec^2 u\tan u}
+       \left(\frac{n\tan u}{\sin(nu)}-\cos(nu)\sec^2u\right)^2,
+                                                   \qquad u=s/2 .
+\]
+Here \(\dot U=(n^2-1)v/3\). Comparing the leading power \(n^{2j+4}\) as in the inner hierarchy yields
+\[
+         d_j=-\frac9{2^{2j+4}}
+             [z^{2j+4}]\big(z/\sin z-\cos z\big)^2 .
+\]
+For \(m=j+2\) the coefficient in brackets is
+\begin{equation*}
+         (2m+1)\frac{2\zeta(2m)}{\pi^{2m}}
+                           +(-1)^m\frac{2^{2m-1}}{(2m)!}.      
+ \tag{4}\end{equation*}
+Indeed expand \(z^2\csc^2 z-2z\cot z+\cos^2 z\) using the partial fractions of cotangent. At \(m=3\) this is \(-4/135\), giving \(d_1=1/240\). Even \(m\) give positive numbers. For \(m\ge5\), already \(2(2m+1)/\pi^{2m}>2^{2m-1}/(2m)!\), as checked at \(m=5\) using \(\pi<22/7\) and thereafter by the ratios. Thus there are no vanishing constants.
+
+Suppose the formal data of a sequence of comparison tables agree term by term with those of a convergent sequence of nondegenerate ellipses, possibly tending to a disk. Then \(P,c_*\) and their reciprocals stay bounded, and each fixed \(F_j\) is bounded. Equation (2) bounds \(U'\) in \(L^2\), and \(\langle e^U\rangle=1\) fixes the additive size, giving an \(H^1\) bound. By induction (1) gives all higher Sobolev bounds. In detail, given \(H^{j-1}\), derivatives through order \(j-2\) are bounded in sup norm. For \(j\ge4\), at most two factors of order \(j-1\) occur. Use their \(L^2\) bounds. For \(j=2,3\) there can be at most four or three such factors, respectively. Estimate up to two by \(L^2\), and each additional one by \(C(1+\|U^{(j)}\|_2^{1/2})\) using one-dimensional interpolation. This also bounds products of integrals by using \(L^1\) for isolated factors. The dependence is subquadratic in the highest derivative. This proves the induction.
+
+The inverse coordinate and \(r\) now have uniform smooth bounds, including a positive lower bound for \(r\). After removing translations, \(h+h''=r\) gives smooth precompactness. In a sequence tending to a fixed ellipse in Hausdorff distance every smooth limit is that ellipse. The second assertion of the theorem follows from the fixed-ellipse result. For reference ellipses tending to the unit circle, every comparison limit has \(c_*^3=P/(2\pi)\), so Jensen's strict inequality forces a circle. All centered comparisons therefore tend smoothly to the unit circle.
+
+\subsection*{2. A sequence tending to the circle}
+
+Assume the global assertion false. Normalize the larger semiaxis to one. There are noncircular reference ellipses \(H=H_e\) with \(e\downarrow0\) and noncongruent tables satisfying the single-model formal equality. Center the comparison supports and rotate them to have real nonnegative second Fourier coefficient, allowing zero. By §1 they tend to the unit circle in every fixed smooth norm. Use \(v,w,\epsilon,N,z,X_N,c,D_n\) exactly as in the local paper. In particular \(c\) denotes the flux function, distinct from \(c_*\) in §1. For the remainder \(e\) denotes eccentricity and we use \(\exp\) for exponentials.
+
+By (25) of the local paper, \(X_N\le C^N\epsilon^2\), uniformly. Extract a subsequence such that \(w/\epsilon\to w_*\) in every fixed smooth norm and \(\|w_*\|_{H^8}=1\). Fix \(n_1\) large enough that
+\[
+       \|z_{|n|>n_1}\|_2/\epsilon\le 2^{-N}.
+\]
+Increase \(n_1\) to include all low completion rows. At the circle the map to \(z\) is a nonzero scalar diagonal multiplier up to the harmless high-row signs. Thus \(w_*\) is a trigonometric polynomial of degree at most \(n_1\).
+
+The estimates also imply, for any fixed finite collection of the linearized mean equations, of the support gauges killing translations and the imaginary second mode, and of resonances with \(0<t<\rho_0\) and \(nt\in\pi\mathbb Z\),
+\begin{equation*}
+           |\text{linear test on }w/\epsilon|\le C_{\rm tests} 2^{-N}.
+ \tag{5}\end{equation*}
+Here \(\rho_0>0\) is a fixed sufficiently small number. For the resonances use (3) and (25) of the local paper. For each fixed Taylor coefficient of the mean, use (1) there and smooth boundedness of \(w/\epsilon\) at each fixed order, so that the linear term after division by \(\epsilon\) is \(O(\epsilon)\). The gauges are exact. Use (9) there to compare \(\epsilon\) with \(2^{-N}\).
+
+\subsubsection*{Case 1. \(N/\log(1/e)\) is unbounded}
+
+Pass to a subsequence on which the ratio tends to infinity. The inverse row map \(T_e^{-1}:z\mapsto w\) of (2) in the local paper is analytic in \(e\) on a neighborhood of zero in the exponentially weighted matrix norm used there, after possibly decreasing the exponent. To see this directly, the analytic reference coordinates near \(e=0\) in (7) of the outer and (21) of the inner calculation give the same uniform strip estimates at all high rows for complex \(e\) near zero. For the outer coefficients one may use the angular Fourier integral of the analytic Jacobi function instead of the nome. For the inner high rows the change in phase from its value at step zero is \(O(1/n^2)\) on the strip. Cauchy estimates in \(e\) and the same Neumann series give the claim.
+
+Restrict \(z\) to the finite real space \(|n|\le n_1\). Each linear test in (5) composed with \(T_e^{-1}\) on this space is real analytic in \(e\) through zero. The finite Taylor tests have this property by the formulas at zero, and each fixed rational test follows directly from the analytic angles and the exponential tails of the inverse images. The real formulas at positive \(e\) extend to every point of a fixed small real interval including zero. Only a neighborhood depending on the fixed test is needed for complex continuation.
+
+Take any fixed small \(e_*>0\) in that interval. The joint kernel of all these tests there is zero by the last step of §7 of the local paper. Thus a finite square minor has nonzero determinant at \(e_*\), so by analyticity it is bounded below in magnitude by \(c_1 e^d\) for some finite \(d\) and all small positive \(e\). The inverse of this test matrix costs at most \(C e^{-d}\), with \(e\) the eccentricity.
+
+The omitted high rows have norm \(O(2^{-N})\) after normalization. The tests used here are bounded on \(L^2\), by integration against smooth weights in the linearized mean and fixed rational formulas, and the same is true after applying \(T_e^{-1}\). Thus (5) bounds the normalized low rows by \(C e^{-d}2^{-N}=o(1)\). This contradicts smooth convergence to a nonzero limit.
+
+\subsection*{3. Case 2. \(N\le C_0\log(1/e)\)}
+
+It remains to handle a sequence satisfying this bound. Then \(e\le\exp(-N/C_0)\). Put \(j_*=\lfloor\sqrt N\rfloor\), and let \(W_N\) be the projection of \(w/\epsilon\) to \(|n|\le n_1\). Write \(\mathcal Q_0(W_N)\) for the circle quadratic expression in the variable \(u\), using \(W_N\) in the fixed grazing coordinate at the circle. We claim, uniformly for \(0\le j\le j_*\), that
+\begin{equation*}
+   [u^{2j}]\left(\frac{c\,DB(H)v}{\epsilon^2}
+                      -\frac12\mathcal Q_0(W_N)\right)
+                                         =O(\exp(-c_2 N))       
+ \tag{6}\end{equation*}
+for some \(c_2>0\).
+
+First, \(\|w/\epsilon\|_{H^{j_*}}\le (C j_*)^{j_*}\) by (2), (25) and interpolation as in the local paper. The high rows of \(z/\epsilon\) have \(H^{j_*}\) norm at most \(C^{j_*}2^{-N+j_*}\) by H\"{o}lder interpolation. On the low rows the inverse differs from the circle inverse by \(O(e)\) in the exponential matrix norm, so
+\[
+          \|w/\epsilon-W_N\|_{H^{j_*}}
+             \le (C j_*)^{j_*}\big(e+2^{-N+j_*}\big).
+\]
+The coefficient estimate (6) of the local paper for degree two therefore permits replacement by \(W_N\) at an exponentially small cost. Indeed use its bilinear version and the same two-frequency summation, with fixed base norm \(H^8\) for low orders. The estimate also permits replacing the reference by the circle in the quadratic expression. For the finite input \(W_N\), each coefficient through \(j_*\) has the uniform bound \((C j_*)^{2j_*+C}\) even in a fixed complex neighborhood of \(e=0\). Use the analytic fixed-coordinate formulas in the coefficient proof, where the nonzero constant leading Hessian remains bounded away from zero. Cauchy in \(e\) gives the required \(O(e)\) factor at this cost. Finally by (10) there, the terms of degree at least three after division by \(\epsilon^2\) cost at most \(\epsilon(C j_*)^{2j_*+C}\). These bounds prove (6).
+
+\subsubsection*{Analytic control away from zero of the linear term}
+
+For every fixed \(0<R<\pi/2\), for large \(N\) the function
+\[
+                       L_N(u)=c\,DB(H)v/\epsilon^2
+\]
+is holomorphic for \(|u|\le R\) and satisfies
+\begin{equation*}
+                        \sup_{|u|\le R}|L_N(u)|\le N^{C_R}.    
+ \tag{7}\end{equation*}
+We detail why a polynomial bound suffices even though the comparison displacement was divided by \(\epsilon^2\).
+
+For the outer action, remove the analytic factor \(2c g\) as in §6 of the local paper. For \(e\) small it is uniformly analytic on this disk and near zero it is \(u^2\) times a uniformly invertible germ. The normalized Fourier expression is a cosine series with coefficients bounded by \(C\epsilon^{-1}(C e^2)^m\) at indices \(2m\). This follows from the Fourier series of \(\operatorname{dn}\) and \(Q=O(e^2)\), using the logarithmic expansion for the complementary \(K\) at \href{https://dlmf.nist.gov/19.12}{DLMF §19.12}. The tail past \(m_0=\lceil C_3\log N\rceil\) is at most \(\exp(-N)\) on the disk for sufficiently large \(C_3\) by (9) of the local paper and \(e\le\exp(-N/C_0)\). On a smaller fixed disk the first \(m_0+1\) Taylor coefficients in \(u^2\) of the remaining polynomial in \(\cos(2u)\) have size at most \(C^{m_0+1}\). Indeed divide (6) by the known analytic factor using its order-two zero and use the uniform bound on the circle quadratic expression in a small disk depending only on \(n_1\). The discarded tail costs exponentially little here by Cauchy estimates. As a polynomial in \(\sin^2 u\) the retained sum has degree \(m_0\). The analytic inverse of \(\sin^2 u\) in \(u^2\) at zero gives coefficients bounded by \(C_4^{m_0+1}\) in that polynomial. This proves (7) on the whole disk.
+
+For the inner action use (20) of the local paper, including division by \(\epsilon^2\). For small \(e\), its analytic variable \(\tau\) tends to \(\tan^2 u\) uniformly on \(|u|\le R\) and stays bounded. Indeed solve \(F(\phi,k)=2uK(k)/\pi,\ \sqrt\lambda=b\sin\phi,\ k^2=e^2/(1-\lambda)\) near \(\phi=u\). The derivative in \(\phi\) of the implicit equation at \(e=0\) is one throughout the disk. The analytic factor \(-2c\sqrt\lambda K(e)/K(k)\) is uniformly bounded there and near zero equals \(u^2\) times an invertible analytic germ. For the assertion about \(c\), the edge angles can be written using the midpoint parameter \(\varphi=\operatorname{am}(2K(k)x/\pi,k)\) and the analytic incidence formula \(\sin\delta=\sqrt\lambda/\ell(\varphi)\). On the compact step disk they continue for small \(e\) from the circle angles, with \(\delta=u\) at \(e=0\), since \(\cos u\ne0\). The shifted angle arguments range over a bounded imaginary strip. The weight \(W/u\) continues from \((\sin u)/(2u)\), uniformly nonzero, giving the asserted continuation of \(c\).
+
+Now the terms of the normalized series (20) past \(m_0\) cost at most \(\exp(-N)\) on the disk by the explicit factor \(e^{2m}\) and \(\|f\|_2\le C\epsilon\), increasing \(C_3\) as needed. The first \(m_0+1\) coefficients in \(\tau\) are bounded by \(C^{m_0+1}\) by (6), division by the known factor and local analytic inversion. This gives (7) also in this case.
+
+\subsubsection*{Detecting a nonelliptic harmonic}
+
+The circle expressions in the two models are
+\begin{equation*}
+ \begin{split}
+  \mathcal Q_0^{\rm in}(W_N)
+      &=\sum_{n\ne0} |(W_N)_n|^2
+                 \big(n\sin u\cot(nu)-\cos u\big)^2,\\
+  \mathcal Q_0^{\rm out}(W_N)
+      &=\sum_{n\ne0} |(W_N)_n|^2
+          \big(n\tan u/\sin(nu)-\cos(nu)\sec^2u\big)^2 .
+ \end{split}                                                     
+ \tag{8}\end{equation*}
+These follow by the circle Hessians in §1 and the inner hierarchy calculation. The only possible nonzero poles for \(|u|<\pi/2\) are at \(t=\pi p/n\). In either expression the principal parts are nonnegative multiples of \(1/(u-t)^2\), with no simple pole, by expanding the parentheses. They are strictly positive for each contributing nonzero mode.
+
+If the limiting \(w_*\) has a nonzero harmonic of order \(n\ge3\), choose \(R\) strictly between \(t=\pi/n\) and \(\pi/2\), avoiding the finitely many poles for all \(|m|\le n_1\). Residues in (8) at order \(2j_*\) give the lower bound
+\[
+           c_5(2j_*+1)t^{-2j_*-2}-C_R R^{-2j_*}
+\]
+for the coefficient, since the contributing amplitude stays bounded below. The possible contributions at other enclosed poles have the same sign. But (6) and (7) bound that coefficient above by
+\(2N^{C_R}R^{-2j_*}+O(\exp(-c_2 N))\).
+This is impossible as \(j_*\sim\sqrt N\). Hence only harmonics of orders at most two remain.
+
+\subsection*{4. The last harmonic}
+
+Return to the support angle. The mean variation vanishes by the linear perimeter equality, and our gauges remove order one and the sine of order two. At \(e=0\) the fixed reference coordinate is an angular translation. Thus the preceding conclusion gives
+\[
+                     v(\theta)=d\cos(2\theta)+o(\epsilon),
+                             \qquad |d|\asymp\epsilon
+\]
+in each fixed smooth norm. Here \(d\) is the real cosine amplitude. The reference amplitude is \(e^2/4+O(e^4)\), so \(d\ge -e^2/4+O(e^4)\) by the orientation choice.
+
+Use equality of \(c_*\), writing \(r_H=H+H''\) and \(V=v+v''\). We have
+\[
+  0=\tfrac13\langle r_H^{-2/3}V\rangle
+           -\tfrac19\langle r_H^{-5/3}V^2\rangle+O(\epsilon^3).
+\]
+Since \(\langle V\rangle=0\) and
+\(r_H^{-2/3}=1+e^2/6+(e^2/2)\cos(2\theta)+O(e^4)\), this gives
+\[
+              0=-e^2 d/4-d^2/2+o(\epsilon(e^2+\epsilon)).
+\]
+Dividing by \(d\) forces \(d=-e^2/2+o(e^2)\), contradicting the orientation. This finishes Case 2 and the theorem.
+
+\end{document}

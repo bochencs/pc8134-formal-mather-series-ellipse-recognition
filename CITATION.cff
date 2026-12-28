@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "PC-8134: Recognizing Ellipses from the Formal Mather Expansion in Inner and Outer-Length Billiards"
+authors:
+  - family-names: "Chen"
+    given-names: "Bo"
+    affiliation: "University of Hong Kong"
+date-released: "2026-12-28"
+url: "https://github.com/bochencs/pc8134-formal-mather-series-ellipse-recognition"
