@@ -18,8 +18,8 @@
 
 ## Repository Structure
 
-- `paper.pdf` / `paper/main.pdf` (49 pages) and `paper/main.tex`: Self-contained manuscript combining all seven modules (including `OUTER-INTERVAL-8134.md`).
-- `modules/ANALYTICITY-8134.md`, `modules/CONVERGENCE-8134.md`, `modules/INNER-8134.md`, `modules/PROOF-8134.md`, `modules/LOCAL-8134.md`, `modules/OUTER-INTERVAL-8134.md`, `modules/ROUND-8134.md`.
+- `paper.pdf` / `paper/main.pdf` (52 pages) and `paper/main.tex`: Self-contained manuscript combining all eight self-contained modules (including `HIERARCHY-8134.md` and `OUTER-INTERVAL-8134.md`).
+- `modules/HIERARCHY-8134.md`, `modules/ANALYTICITY-8134.md`, `modules/CONVERGENCE-8134.md`, `modules/INNER-8134.md`, `modules/PROOF-8134.md`, `modules/LOCAL-8134.md`, `modules/OUTER-INTERVAL-8134.md`, `modules/ROUND-8134.md`.
 - `audit/REVIEW_CONVERGENCE_8134.md` and `audit/REVIEW_INNER_8134.md`: Independent adversarial reviews.
 - `scripts/check_convergence_8134.py` and `scripts/check_review_convergence_8134.py`: Exact finite verification scripts (Python standard library only).
 - `trace/session_trace.jsonl` and `AI_TRAJECTORY.md`: Curated derivation and audit trajectory.

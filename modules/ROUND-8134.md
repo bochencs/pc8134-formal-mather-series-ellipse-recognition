@@ -20,12 +20,12 @@ For either model we have for \(j\ge1\)
              F_j=d_j\langle |U^{(j)}|^2\rangle+\mathcal R_j,
                                  \qquad d_j\ne0,              \tag{1}
 \]
-where \(\mathcal R_j\) involves derivatives of orders at most \(j-1\), with total differential degree at most \(2j\), in finite products of integrals of smooth coefficients in \(U\) times differential monomials. For the inner model see the [direct hierarchy calculation](HIERARCHY-10300.md). The first nonconstant coefficients in the two models are
+where \(\mathcal R_j\) involves derivatives of orders at most \(j-1\), with total differential degree at most \(2j\), in finite products of integrals of smooth coefficients in \(U\) times differential monomials. For the inner model see the [direct hierarchy calculation](HIERARCHY-8134.md). The first nonconstant coefficients in the two models are
 \[
             F_1^{\rm in}=-\langle 8(U')^2+e^{2U}\rangle/1920,
        \qquad F_1^{\rm out}=\langle (U')^2+2 e^{2U}\rangle/240. \tag{2}
 \]
-The inner formula also follows from (4) in [the regularity paper](REGULARITY-10300.md) by averaging. Stationarizing the density does not change the first correction since the leading term is stationary at density one.
+The inner formula follows directly from (H6) in [the direct hierarchy module](HIERARCHY-8134.md) (combining $d_1^{\rm in}=-1/240$ with the constant-profile circle expansion; stationarizing the density does not change the first correction since the leading term is stationary at density one).
 
 Here are the outer details. For \(\alpha<\beta\) with \(\beta-\alpha<\pi\), subtract the perimeter primitive from the support action of the [outer calculation](PROOF-8134.md). The result is
 \[

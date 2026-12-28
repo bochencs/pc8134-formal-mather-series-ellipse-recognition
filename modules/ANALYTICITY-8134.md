@@ -8,7 +8,7 @@ This note addresses both models in [PC-8134](https://openrsi.foundation/openrsi-
 \]
 No regularity of the actual Mather function away from zero is assumed.
 
-A fixed-order curvature hierarchy gives compactness for fixed data. The [inner hierarchy](HIERARCHY-10300.md) and [outer calculation](ROUND-8134.md) give the leading constants used here. In order to get analytic bounds, uniform control of the remainder as the order tends to infinity is necessary. In particular, a fixed exponential loss in the order in front of a near-leading derivative would be too large. The proof below controls the precise frequency scale at the first poles and counts the edges of a tree whose divisors can approach those poles simultaneously.
+A fixed-order curvature hierarchy gives compactness for fixed data. The [inner hierarchy](HIERARCHY-8134.md) and [outer calculation](ROUND-8134.md) give the leading constants used here. In order to get analytic bounds, uniform control of the remainder as the order tends to infinity is necessary. In particular, a fixed exponential loss in the order in front of a near-leading derivative would be too large. The proof below controls the precise frequency scale at the first poles and counts the edges of a tree whose divisors can approach those poles simultaneously.
 
 ## 1. A fixed profile and two kinds of input
 
@@ -120,7 +120,7 @@ The terms with exactly two \(p\) inputs and no \(b\) give precisely
 \[
                       d_k\langle |p^{(k)}|^2\rangle .          \tag{9}
 \]
-Indeed, with no \(b\) every step power comes from a shift, so the degree of differentiation equals the step order. Equivalently each two-mode coefficient at frequencies \(n,-n\) depends only on \(ns\). A single \(p\) has zero mean contribution, and three or more factors do not affect the quadratic term of the highest differential degree. Each factor \(b\) uses up two step powers without differentiation. Consequently the leading constants are the ones computed at the circle in (1) of the [inner hierarchy](HIERARCHY-10300.md) and (4) of the [round calculation](ROUND-8134.md),
+Indeed, with no \(b\) every step power comes from a shift, so the degree of differentiation equals the step order. Equivalently each two-mode coefficient at frequencies \(n,-n\) depends only on \(ns\). A single \(p\) has zero mean contribution, and three or more factors do not affect the quadratic term of the highest differential degree. Each factor \(b\) uses up two step powers without differentiation. Consequently the leading constants are the ones computed at the circle in (H5) of the [direct hierarchy module](HIERARCHY-8134.md) and (4) of the [round calculation](ROUND-8134.md),
 \[
  \begin{aligned}
  d_k^{\rm in}&=-\frac{9}{2^{2k+3}}[z^{2k+4}](1-z\cot z)^2,\\
